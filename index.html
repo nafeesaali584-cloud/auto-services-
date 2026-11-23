@@ -27,9 +27,155 @@
     <meta name="geo.placename" content="Al Quoz Industrial 4, Dubai" />
     <meta name="geo.position" content="25.1290;55.2260" />
     <meta name="ICBM" content="25.1290, 55.2260" />
+
+    <style>
+      .pr-banner { background:#0A0E11; border-bottom:1px solid rgba(255,215,0,0.25); color:#fff; text-align:center; padding:10px 16px; font-size:13px; font-family:system-ui,-apple-system,sans-serif; }
+      .pr-banner a { color:#FFD700; font-weight:700; text-decoration:underline; }
+      .pr-header { background:#ffffff; border-bottom:1px solid rgba(0,0,0,0.08); padding:16px 24px; display:flex; justify-content:space-between; align-items:center; font-family:system-ui,-apple-system,sans-serif; }
+      .pr-brand { font-size:20px; font-weight:900; color:#0A0E11; text-decoration:none; letter-spacing:0.04em; }
+      .pr-brand span { color:#E5A900; }
+      .pr-nav { display:flex; gap:12px; align-items:center; }
+      .pr-btn { padding:10px 20px; border-radius:9999px; font-size:13px; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:8px; cursor:pointer; }
+      .pr-btn-wa { background:#25D366; color:#0A0E11; }
+      .pr-btn-primary { background:#FFD700; color:#0A0E11; }
+      .pr-btn-outline { border:1px solid rgba(255,255,255,0.25); color:#fff; background:transparent; }
+      .pr-hero { background:#0A0E11; color:#ffffff; padding:64px 24px; font-family:system-ui,-apple-system,sans-serif; }
+      .pr-container { max-width:1200px; margin:0 auto; }
+      .pr-hero h1 { font-size:clamp(30px, 5vw, 52px); font-weight:900; line-height:1.15; margin:0 0 20px 0; max-width:850px; }
+      .pr-hero p { font-size:17px; line-height:1.6; color:rgba(255,255,255,0.78); max-width:760px; margin:0 0 28px 0; }
+      .pr-hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:40px; }
+      .pr-form-card { background:#11161B; border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:32px; max-width:720px; margin-top:32px; }
+      .pr-form-card h2 { font-size:22px; margin:0 0 16px 0; color:#fff; font-weight:800; }
+      .pr-form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; margin-bottom:20px; }
+      .pr-field label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:rgba(255,255,255,0.6); margin-bottom:6px; }
+      .pr-field input, .pr-field select { width:100%; box-sizing:border-box; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15); border-radius:10px; padding:12px; color:#fff; font-size:14px; }
+      .pr-services-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px; margin-top:40px; }
+      .pr-service-box { background:#151B21; border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; }
+      .pr-service-box h3 { font-size:18px; margin:0 0 10px 0; color:#FFD700; font-weight:700; }
+      .pr-service-box p { font-size:14px; line-height:1.6; color:rgba(255,255,255,0.7); margin:0; }
+      .pr-footer { background:#06080A; border-top:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.6); padding:40px 24px; font-size:13px; line-height:1.6; font-family:system-ui,-apple-system,sans-serif; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- High-converting Pre-rendered Fallback (Instantly visible & crawlable by search bots) -->
+      <aside class="pr-banner">
+        Live Garage Website Concept by <a href="https://nafeesaali.com/" target="_blank" rel="noopener noreferrer">Nafeesa Ali Studio</a> — We customise this system with your workshop's branding &amp; services in 5–7 days.
+      </aside>
+
+      <header class="pr-header">
+        <a href="/" class="pr-brand">APEX<span>AUTO</span> DUBAI</a>
+        <nav class="pr-nav">
+          <a href="tel:+97143245000" class="pr-btn pr-btn-outline" style="color:#0A0E11; border-color:rgba(0,0,0,0.15);">Call +971 4 324 5000</a>
+          <a href="https://wa.me/923184274017?text=Hi%20Nafeesa,%20I%20tested%20your%20garage%20website%20demo" target="_blank" rel="noopener noreferrer" class="pr-btn pr-btn-wa">WhatsApp Studio</a>
+          <a href="/appointment" class="pr-btn pr-btn-primary">Book Appointment</a>
+        </nav>
+      </header>
+
+      <main class="pr-hero">
+        <div class="pr-container">
+          <p style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.18em; color:#FFD700; margin-bottom:12px;">Dubai's Premier Dealership Alternative</p>
+          <h1>Dealer-Grade Luxury Car Repair &amp; Restorations in Dubai</h1>
+          <p>
+            Apex Auto Services is Dubai's independent workshop for luxury, European and American automotive engineering in Al Quoz Industrial 4. We deliver dealer-level computerised scanning, precision engine rebuilds, automatic transmission repair, and high-performance AC cooling solutions — at roughly 40% less than UAE agency dealership invoices with free vehicle pickup and delivery across Dubai upon approved estimate.
+          </p>
+
+          <div class="pr-hero-actions">
+            <a href="/appointment" class="pr-btn pr-btn-primary">Book Free Inspection</a>
+            <a href="https://wa.me/923184274017?text=Hi%20Nafeesa,%20I%20tested%20your%20garage%20website%20demo" target="_blank" rel="noopener noreferrer" class="pr-btn pr-btn-wa">Chat on WhatsApp</a>
+            <a href="tel:+97143245000" class="pr-btn pr-btn-outline">Call Workshop: +971 4 324 5000</a>
+            <a href="mailto:service@apexauto.ae" class="pr-btn pr-btn-outline">Email Us: service@apexauto.ae</a>
+          </div>
+
+          <!-- Working Interactive Quote Form -->
+          <div class="pr-form-card">
+            <h2>Request A Free Diagnosis &amp; Quote</h2>
+            <p style="font-size:14px; color:rgba(255,255,255,0.7); margin-bottom:20px;">
+              Enter your vehicle details and service requirements. A certified automotive diagnostic specialist replies within 60 minutes with an itemised transparent estimate.
+            </p>
+            <form id="pre-quote-form" action="/contact" method="GET">
+              <div class="pr-form-grid">
+                <div class="pr-field">
+                  <label for="vehicle-input">Vehicle Make &amp; Model</label>
+                  <input id="vehicle-input" name="vehicle" placeholder="e.g. BMW X5, Mercedes G63, Porsche Cayenne" required />
+                </div>
+                <div class="pr-field">
+                  <label for="service-select">Service Category</label>
+                  <select id="service-select" name="service">
+                    <option value="routine-service">Periodic Minor &amp; Major Service</option>
+                    <option value="transmission-repair">Transmission &amp; Gearbox Overhaul</option>
+                    <option value="ac-service">Climate &amp; AC Cooling (50°C UAE Spec)</option>
+                    <option value="engine-diagnostics">Engine Scanning &amp; Computer Diagnostics</option>
+                    <option value="suspension-brakes">Brakes, Suspension &amp; Air Struts</option>
+                    <option value="pre-purchase">Pre-Purchase Vehicle Inspection</option>
+                  </select>
+                </div>
+                <div class="pr-field">
+                  <label for="phone-input">Your Phone Number / WhatsApp</label>
+                  <input id="phone-input" name="phone" type="tel" placeholder="+971 50 000 0000" required />
+                </div>
+                <div class="pr-field">
+                  <label for="location-select">Pickup Location</label>
+                  <select id="location-select" name="location">
+                    <option value="al-quoz">Al Quoz / Al Barsha</option>
+                    <option value="downtown">Downtown Dubai / Business Bay</option>
+                    <option value="marina">Dubai Marina / JBR / Palm Jumeirah</option>
+                    <option value="jumeirah">Jumeirah / Umm Suqeim</option>
+                    <option value="other">Other Dubai Location</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="pr-btn pr-btn-primary" style="width:100%; justify-content:center; padding:14px;">
+                Request Free Callback &amp; Quote
+              </button>
+            </form>
+          </div>
+
+          <!-- Specialist Workshop Services -->
+          <div class="pr-services-grid">
+            <div class="pr-service-box">
+              <h3>Transmission &amp; Gearbox Rebuild Bench</h3>
+              <p>Specialist rebuilding for ZF 8-speed, Mercedes 7G/9G-Tronic, Porsche PDK, DSG, and CVT systems with mechatronic repairs and itemised video inspections.</p>
+            </div>
+            <div class="pr-service-box">
+              <h3>Dealer-Grade Engine Diagnostics</h3>
+              <p>Manufacturer-approved diagnostic software for BMW, Mercedes, Porsche, Audi, Range Rover, and Bentley. Accurate fault localization without guesswork.</p>
+            </div>
+            <div class="pr-service-box">
+              <h3>AC Climate Cooling (50°C UAE Heat Spec)</h3>
+              <p>High-pressure leak testing, compressor rebuilding, evaporator replacement, and OEM refrigerant recharging engineered specifically for extreme Gulf desert heat.</p>
+            </div>
+            <div class="pr-service-box">
+              <h3>Complimentary Pickup &amp; Delivery</h3>
+              <p>Free vehicle collection from your home or office across all areas of Dubai upon approved repair estimate, backed by comprehensive transit insurance.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="pr-footer">
+        <div class="pr-container">
+          <p><strong>Apex Auto Services L.L.C</strong> · Al Quoz Industrial 4, 16 D Street, Dubai, United Arab Emirates</p>
+          <p>Workshop Hours: Monday – Sunday, 8:00 AM – 7:00 PM · Direct Line: <a href="tel:+97143245000" style="color:#FFD700;">+971 4 324 5000</a> · WhatsApp: <a href="https://wa.me/923184274017?text=Hi%20Nafeesa,%20I%20tested%20your%20garage%20website%20demo" style="color:#25D366;">+92 318 4274017</a></p>
+          <p>Under UAE Federal Consumer Protection Law No. 15 of 2020, servicing your luxury vehicle at our independent facility does not void your manufacturer warranty when OEM procedures and certified parts are utilized.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Fallback for JavaScript-disabled crawlers -->
+    <noscript>
+      <div style="background:#0A0E11; color:#fff; padding:24px; text-align:center; font-family:sans-serif;">
+        <h2>Apex Auto Services Dubai — Luxury Automotive Repair &amp; Maintenance</h2>
+        <p>To schedule an appointment, request free vehicle recovery, or receive an itemised repair estimate:</p>
+        <p>
+          <a href="https://wa.me/923184274017?text=Hi%20Nafeesa,%20I%20tested%20your%20garage%20website%20demo" style="color:#25D366; font-weight:bold; font-size:16px;">Chat with Nafeesa Ali Studio on WhatsApp (+92 318 4274017)</a> | 
+          <a href="tel:+97143245000" style="color:#FFD700; font-weight:bold; font-size:16px;">Call Workshop: +971 4 324 5000</a> | 
+          <a href="mailto:service@apexauto.ae" style="color:#fff;">Email: service@apexauto.ae</a>
+        </p>
+        <p>Location: Al Quoz Industrial 4, 16 D Street, Dubai, United Arab Emirates. Open 7 Days: 8:00 AM – 7:00 PM.</p>
+      </div>
+    </noscript>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
