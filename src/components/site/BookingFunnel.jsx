@@ -3,7 +3,15 @@ import { Check, ArrowLeft, ArrowRight, Loader2, Car, Wrench, CalendarClock, Truc
 import WhatsAppIcon from "./WhatsAppIcon";
 import { brands } from "@/data/brands";
 import { services } from "@/data/services";
-import { site, waLink, waMessages, disclaimers } from "@/data/site";
+import {
+  BOOKING_TIME_SLOTS,
+  CORE_SERVICES,
+  OFFER_LABEL,
+  WORKSHOP_HOURS_NOTE,
+  getLocalDateISO,
+} from "@/data/coreServices";
+import { site, formatBookingWhatsAppMessage, waBookingUrl, disclaimers } from "@/data/site";
+import { trackEvent } from "@/lib/analytics";
 import { Eyebrow, Disclaimer } from "./primitives";
 
 const steps = [
@@ -13,12 +21,13 @@ const steps = [
   { n: 4, label: "Logistics", icon: Truck },
 ];
 
-const timeSlots = ["8:00 – 10:00 AM", "10:00 – 12:00 PM", "12:00 – 2:00 PM", "2:00 – 4:00 PM", "4:00 – 7:00 PM"];
+const timeSlots = BOOKING_TIME_SLOTS;
 
 const inputCls =
   "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3.5 text-[16px] text-white placeholder-white/35 outline-none transition-colors focus:border-gear";
 
-export default function BookingFunnel({ defaultService = "", defaultBrand = "" }) {
+export default function BookingFunnel({ defaultService = "", defaultBrand = "", defaultOffer = true }) {
+  const todayISO = getLocalDateISO(0);
   const [step, setStep] = useState(1);
   const [state, setState] = useState("idle");
   const [error, setError] = useState("");
@@ -32,10 +41,11 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
     mileage: "",
     service: defaultService,
     issue: "",
-    date: "",
+    date: todayISO,
     slot: timeSlots[0],
     mode: "pickup",
     address: "",
+    applyOffer: defaultOffer,
   });
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -46,7 +56,7 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
         return "Please complete your name, phone, vehicle make, model and year.";
     }
     if (step === 2 && !form.service) return "Please select the service or issue you need.";
-    if (step === 3 && !form.date) return "Please choose your preferred date.";
+    if (step === 3 && (!form.date || form.date < getLocalDateISO(0))) return "Please choose today or a future preferred date.";
     if (step === 4 && form.mode === "pickup" && !form.address.trim())
       return "Please enter the pickup address, or switch to workshop drop-off.";
     return "";
@@ -92,12 +102,32 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
       const stored = JSON.parse(localStorage.getItem("demo_leads") || "[]");
       stored.unshift(bookingLead);
       localStorage.setItem("demo_leads", JSON.stringify(stored));
-    } catch (_) {}
+    } catch {
+      // Ignore storage quota errors
+    }
+
+    trackEvent("booking_form_submit", {
+      service: form.service,
+      car_model: `${form.brand} ${form.model} ${form.year}`.trim(),
+      preferred_date: form.date,
+      time_slot: form.slot,
+      apply_offer: form.applyOffer,
+      source: "appointment_funnel",
+    });
 
     setState("done");
   };
 
   if (state === "done") {
+    const waText = formatBookingWhatsAppMessage({
+      carModel: `${form.brand} ${form.model} ${form.year}`.trim(),
+      service: form.service,
+      date: form.date,
+      timeSlot: form.slot,
+      applyOffer: form.applyOffer,
+      source: "Appointment Booking",
+    });
+
     return (
       <div className="double-bezel rivets">
         <div className="double-bezel-inner">
@@ -120,11 +150,16 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={waLink(
-                `${waMessages.booking}\n${form.brand} ${form.model} ${form.year}\nService: ${form.service}\nPreferred: ${form.date} ${form.slot}`
-              )}
+              href={waBookingUrl(waText)}
               target="_blank"
               rel="noopener noreferrer"
+              data-ga-tracked="true"
+              onClick={() =>
+                trackEvent("whatsapp_click", {
+                  source: "appointment_funnel_confirm",
+                  service: form.service,
+                })
+              }
               className="flex min-h-[48px] items-center gap-2 rounded-full bg-wa px-5 font-extrabold uppercase tracking-wide text-ink"
             >
               <WhatsAppIcon className="h-4 w-4" /> Confirm on WhatsApp
@@ -246,6 +281,9 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
                 </label>
                 <select id="bk-service" value={form.service} onChange={set("service")} className={inputCls}>
                   <option value="" className="bg-ink text-white">Select a service</option>
+                  {CORE_SERVICES.map((core) => (
+                    <option key={core.key} value={core.label} className="bg-ink text-white">{core.label}</option>
+                  ))}
                   {services.map((s) => (
                     <option key={s.slug} value={s.name} className="bg-ink text-white">{s.name}</option>
                   ))}
@@ -276,7 +314,7 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
                   <label htmlFor="bk-date" className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-white/55">
                     Preferred date
                   </label>
-                  <input id="bk-date" type="date" value={form.date} onChange={set("date")} className={inputCls} />
+                  <input id="bk-date" type="date" min={todayISO} value={form.date} onChange={set("date")} className={inputCls} />
                 </div>
                 <div>
                   <label htmlFor="bk-slot" className="mb-1.5 block font-mono text-[10px] uppercase tracking-wider text-white/55">
@@ -289,9 +327,17 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
                   </select>
                 </div>
               </div>
+              <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-gear/30 bg-gear/[0.08] p-3.5">
+                <input
+                  type="checkbox"
+                  checked={form.applyOffer}
+                  onChange={(e) => setForm((f) => ({ ...f, applyOffer: e.target.checked }))}
+                  className="h-4 w-4 shrink-0 accent-[#FFD700]"
+                />
+                <span className="text-[13px] font-bold text-gear">{OFFER_LABEL}</span>
+              </label>
               <p className="text-[13px] leading-relaxed text-white/55">
-                We are open {site.hours.toLowerCase()}. If these slots do not suit, tell us your preferred time
-                in step 4 and we will arrange it.
+                {WORKSHOP_HOURS_NOTE}
               </p>
             </>
           ) : null}
@@ -337,6 +383,7 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "" }
                 <p className="mt-2">SERVICE · {form.service || "—"}</p>
                 <p className="mt-2">PREFERRED · {form.date || "—"} · {form.slot}</p>
                 <p className="mt-2">LOGISTICS · {form.mode === "pickup" ? "Free pickup & delivery upon approved estimate" : "Workshop drop-off"}</p>
+                <p className="mt-2">OFFER · {form.applyOffer ? "20% Off Labour + Free Pick-up" : "Standard booking"}</p>
               </div>
             </>
           ) : null}

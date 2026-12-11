@@ -4,6 +4,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import MobileActionBar from "./MobileActionBar";
 import FloatingStack from "./FloatingStack";
+import CreativeAutoChatbot from "./CreativeAutoChatbot";
 import JsonLd from "./JsonLd";
 import { localBusinessSchema } from "@/data/schema";
 
@@ -18,6 +19,7 @@ export default function Layout() {
       <Footer />
       <MobileActionBar />
       <FloatingStack />
+      <CreativeAutoChatbot />
     </div>
   );
 }

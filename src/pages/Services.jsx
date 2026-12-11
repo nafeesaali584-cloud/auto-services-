@@ -4,6 +4,7 @@ import { localBusinessSchema, breadcrumbSchema } from "@/data/schema";
 import JsonLd from "@/components/site/JsonLd";
 import PageHero from "@/components/site/PageHero";
 import ServiceCard from "@/components/site/ServiceCard";
+import OfferSyncStrip from "@/components/site/OfferSyncStrip";
 import LeadForm from "@/components/site/LeadForm";
 import Reveal, { usePageMeta } from "@/components/site/Reveal";
 import { Eyebrow, Disclaimer } from "@/components/site/primitives";
@@ -72,7 +73,9 @@ export default function Services() {
             </div>
           </Reveal>
 
-          <div className="mt-10 flex flex-wrap gap-2">
+          <OfferSyncStrip tone="light" className="mt-8" />
+
+          <div className="mt-8 flex flex-wrap gap-2">
             {filters.map((f) => (
               <button
                 key={f.key}

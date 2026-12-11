@@ -1,7 +1,9 @@
 import React from "react";
+import { useSearchParams } from "react-router-dom";
 import { Clock, BadgeCheck, Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { localBusinessSchema, breadcrumbSchema } from "@/data/schema";
+import { normalizeCoreServiceLabel } from "@/data/coreServices";
 import { img } from "@/data/images";
 import { site, waLink, waMessages, disclaimers } from "@/data/site";
 import JsonLd from "@/components/site/JsonLd";
@@ -34,6 +36,9 @@ const specialists = [
 ];
 
 export default function Appointment() {
+  const [searchParams] = useSearchParams();
+  const initialService = normalizeCoreServiceLabel(searchParams.get("service") || "");
+  const initialOffer = searchParams.get("offer") !== "0";
   const crumb = [{ label: "Home", to: "/" }, { label: "Appointment" }];
 
   usePageMeta(
@@ -113,7 +118,7 @@ export default function Appointment() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <BookingFunnel />
+              <BookingFunnel defaultService={initialService} defaultOffer={initialOffer} />
             </Reveal>
           </div>
         </div>

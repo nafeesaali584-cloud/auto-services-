@@ -1,7 +1,7 @@
 // DEMO CONFIGURATION
-export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "923184274017";
+export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "971567100198";
 export const DEMO_PHONE = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_PHONE) || "+971 4 324 5000";
-export const STUDIO_WA_LINK = "https://wa.me/923184274017?text=Hi%20Nafeesa,%20I%20tested%20your%20garage%20website%20demo";
+export const STUDIO_WA_LINK = "https://wa.me/971567100198?text=Hi%20Creative%20Auto%20Services%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.";
 
 export const site = {
   name: "Apex Auto Services L.L.C",
@@ -72,11 +72,38 @@ export const disclaimers = {
     "Under UAE Federal Consumer Protection Law No. 15 of 2020, servicing your vehicle at an authorised independent workshop does not void your manufacturer warranty where OEM guidelines and certified parts are used.",
 };
 
+export const waBookingUrl = (message) =>
+  `https://wa.me/${site.waNumber}?text=${encodeURIComponent(message || "")}`;
+
+export const formatBookingWhatsAppMessage = ({
+  carModel = "",
+  service = "",
+  date = "",
+  timeSlot = "",
+  applyOffer = true,
+  source = "Website Booking Form",
+}) => {
+  const lines = [
+    "Hello Creative Auto Services (Al Quoz, Dubai),",
+    `I'd like to book a workshop appointment (${source}):`,
+    `- Car Make & Model: ${carModel.trim() || "[Enter Car Make & Model]"}`,
+    `- Service Needed: ${service || "[Select Service]"}`,
+    `- Preferred Date: ${date || "[Select Date]"}`,
+    `- Preferred Time Slot: ${timeSlot || "[Select Time Slot]"}`,
+    `- Offer: ${
+      applyOffer
+        ? "20% Off Labour + Free Pick-up + Free Inspection with Every Repair"
+        : "Standard Booking (Free Inspection with Every Repair)"
+    }`,
+  ];
+  return lines.join("\n");
+};
+
 export const waLink = (message) => {
   if (!message || message === waMessages.general) {
     return STUDIO_WA_LINK;
   }
-  return `https://wa.me/923184274017?text=${encodeURIComponent(`Hi Nafeesa, I tested your garage website demo — ${message}`)}`;
+  return waBookingUrl(message);
 };
 
 export const waMessages = {
