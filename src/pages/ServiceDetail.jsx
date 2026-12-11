@@ -2,6 +2,8 @@ import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, Check, Clock, Wallet, Wrench, AlertTriangle } from "lucide-react";
 import { services, getService } from "@/data/services";
+import { getCoreServiceBySlug, PRICE_BADGE_TEXT, PRICE_SUBTEXT } from "@/data/coreServices";
+import { buildHomeBookingHref } from "@/lib/bookingBus";
 import { brands } from "@/data/brands";
 import { serviceSchema, breadcrumbSchema, localBusinessSchema, faqSchema } from "@/data/schema";
 import { disclaimers, waMessages } from "@/data/site";
@@ -49,6 +51,8 @@ export default function ServiceDetail() {
   }
 
   const crumb = [{ label: "Home", to: "/" }, { label: "Services", to: "/services" }, { label: service.name }];
+  const core = getCoreServiceBySlug(service.slug);
+  const bookingTarget = core ? buildHomeBookingHref({ service: core.label }) : `/appointment?service=${encodeURIComponent(service.name)}`;
   const related = services
     .filter((s) => s.cat === service.cat && s.slug !== service.slug)
     .slice(0, 4);
@@ -56,7 +60,9 @@ export default function ServiceDetail() {
   const faqs = [
     {
       q: `How much does ${service.name.toLowerCase()} cost in Dubai?`,
-      a: `${service.priceFrom > 0 ? `Indicative pricing starts from AED ${service.priceFrom}. ` : "Pricing is quoted per contract. "}${service.labour}. ${service.parts}. A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before any work begins.`,
+      a: core
+        ? `${PRICE_BADGE_TEXT}. ${PRICE_SUBTEXT}. ${service.labour}. ${service.parts}.`
+        : `${service.priceFrom > 0 ? `Indicative pricing starts from AED ${service.priceFrom}. ` : "Pricing is quoted per contract. "}${service.labour}. ${service.parts}. A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before any work begins.`,
     },
     {
       q: `How long does ${service.name.toLowerCase()} take?`,
@@ -91,16 +97,20 @@ export default function ServiceDetail() {
         sub={service.intro}
         image={imagesByCat[service.cat] || img.bays}
         imageAlt={`${service.name} at Apex Auto Services, Al Quoz Industrial 4, Dubai`}
-        primaryCta={{ to: "/appointment", label: `Book ${service.name}` }}
+        primaryCta={{ to: bookingTarget, label: `Book ${core ? core.label : service.name}` }}
         waMessage={waMessages.service(service.name)}
-        disclaimer={`${service.priceFrom > 0 ? `Indicative pricing from AED ${service.priceFrom}. ` : ""}${disclaimers.pickup}`}
+        disclaimer={`${core ? `${PRICE_BADGE_TEXT} — ${PRICE_SUBTEXT}. ` : service.priceFrom > 0 ? `Indicative pricing from AED ${service.priceFrom}. ` : ""}${disclaimers.pickup}`}
       />
 
       <section className="border-b border-white/10 bg-ink-deep">
         <div className="mx-auto max-w-[1400px] px-5 py-10 lg:px-10">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { icon: Wallet, label: "Starting price", value: service.priceFrom > 0 ? `AED ${service.priceFrom}` : "Contract" },
+              {
+                icon: Wallet,
+                label: "Starting price",
+                value: core ? `${PRICE_BADGE_TEXT} (${PRICE_SUBTEXT})` : service.priceFrom > 0 ? `AED ${service.priceFrom}` : "Contract",
+              },
               { icon: Clock, label: "Typical turnaround", value: service.duration },
               { icon: Wrench, label: "Labour", value: service.labour },
               { icon: AlertTriangle, label: "Parts", value: service.parts },
@@ -168,7 +178,7 @@ export default function ServiceDetail() {
                     ))}
                   </ol>
                   <div className="mt-7 flex flex-wrap gap-3">
-                    <YellowButton to="/appointment">Book this service</YellowButton>
+                    <YellowButton to={bookingTarget}>Book This Service</YellowButton>
                     <WhatsAppButton message={waMessages.service(service.name)} label="Ask a technician" />
                   </div>
                 </div>

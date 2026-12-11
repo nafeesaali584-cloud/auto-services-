@@ -2,7 +2,7 @@ import React from "react";
 import { Check, Phone } from "lucide-react";
 import WhatsAppIcon from "@/components/site/WhatsAppIcon";
 import { Eyebrow } from "@/components/site/primitives";
-import LeadForm from "@/components/site/LeadForm";
+import SmartWhatsAppBookingForm from "@/components/site/SmartWhatsAppBookingForm";
 import Reveal from "@/components/site/Reveal";
 import { site, waLink, waMessages } from "@/data/site";
 
@@ -14,7 +14,7 @@ const bullets = [
 
 export default function FinalConversion() {
   return (
-    <section className="relative overflow-hidden bg-ink bg-blueprint">
+    <section id="booking-section" className="relative overflow-hidden bg-ink bg-blueprint scroll-mt-28">
       <div className="pointer-events-none absolute inset-0 bg-grain opacity-60" />
       <div className="relative mx-auto max-w-[1400px] px-5 py-16 lg:px-10 lg:py-24">
         <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)]">
@@ -70,12 +70,7 @@ export default function FinalConversion() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <LeadForm
-              source="homepage"
-              heading="Request A Callback"
-              eyebrow="60-Minute Response"
-              reassurance="Complete the form and a technician calls you back with next steps and pricing guidance."
-            />
+            <SmartWhatsAppBookingForm />
           </Reveal>
         </div>
       </div>

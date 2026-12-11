@@ -2,9 +2,12 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Wrench, Snowflake, Zap, Hammer, Sparkles, BatteryCharging, Phone } from "lucide-react";
 import { getService } from "@/data/services";
+import { CORE_SERVICES, getCoreServiceBySlug } from "@/data/coreServices";
 import { img } from "@/data/images";
-import { site, waMessages } from "@/data/site";
+import { site } from "@/data/site";
+import { requestBookingFocus } from "@/lib/bookingBus";
 import { Image } from "@/components/ui/image";
+import OfferSyncStrip from "@/components/site/OfferSyncStrip";
 import Reveal from "@/components/site/Reveal";
 
 const showcase = [
@@ -24,6 +27,7 @@ export default function ServiceMatrix() {
   const name = service?.name ?? tab.slug;
   const text = service?.short ?? "";
   const checks = (service?.inclusions ?? []).slice(0, 7);
+  const tabCore = getCoreServiceBySlug(tab.slug);
 
   return (
     <section className="relative border-y border-white/10 bg-ink-deep bg-blueprint">
@@ -51,6 +55,43 @@ export default function ServiceMatrix() {
             </Link>
           </div>
         </Reveal>
+
+        <OfferSyncStrip className="mt-8" />
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {CORE_SERVICES.map((core) => (
+            <div key={core.key} className="ca-core-card flex flex-col p-5">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-[1.05rem] leading-snug text-white">{core.label}</h3>
+                <Link
+                  to={`/services/${core.slug}`}
+                  className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-wider text-white/50 underline-offset-4 hover:text-gear hover:underline"
+                >
+                  Details
+                </Link>
+              </div>
+
+              <div className="mt-3">
+                <span className="ca-price-badge">{core.priceBadge}</span>
+              </div>
+
+              <p className="mt-3 flex-1 text-[13px] leading-relaxed text-white/65">{core.short}</p>
+
+              <p className="mt-3 border-t border-white/10 pt-3 text-[11.5px] italic text-white/55">
+                {core.subText}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => requestBookingFocus({ service: core.label })}
+                className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gear px-4 py-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gear-hover"
+              >
+                Book This Service
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.6} />
+              </button>
+            </div>
+          ))}
+        </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-12">
           {/* Numbered service list */}
@@ -116,17 +157,30 @@ export default function ServiceMatrix() {
                   </ul>
 
                   <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <Link
-                      to={`/services/${tab.slug}`}
-                      className="flex items-center gap-2.5 rounded-full bg-gear px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-gear-hover"
-                    >
-                      Book This Service
-                      <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
-                    </Link>
+                    {tabCore ? (
+                      <button
+                        type="button"
+                        onClick={() => requestBookingFocus({ service: tabCore.label })}
+                        className="flex items-center gap-2.5 rounded-full bg-gear px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-gear-hover"
+                      >
+                        Book This Service
+                        <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/services/${tab.slug}`}
+                        className="flex items-center gap-2.5 rounded-full bg-gear px-5 py-3 text-[12.5px] font-extrabold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-gear-hover"
+                      >
+                        Book This Service
+                        <ArrowRight className="h-4 w-4" strokeWidth={2.6} />
+                      </Link>
+                    )}
                     <span className="text-[12.5px] uppercase tracking-wide text-white/45">
-                      {[service.priceFrom ? `From AED ${service.priceFrom}` : null, service.duration]
-                        .filter(Boolean)
-                        .join(" · ")}
+                      {tabCore
+                        ? `${tabCore.priceBadge} · ${tabCore.subText}`
+                        : [service.priceFrom ? `From AED ${service.priceFrom}` : null, service.duration]
+                            .filter(Boolean)
+                            .join(" · ")}
                     </span>
                   </div>
                 </div>
