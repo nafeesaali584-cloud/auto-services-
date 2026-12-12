@@ -27,11 +27,11 @@ export default function ServiceDetail() {
 
   usePageMeta(
     service
-      ? `${service.name} in Dubai | ${service.h1.split("—")[0].trim()} · Apex Auto Al Quoz`
-      : "Service Not Found | Apex Auto Services Dubai",
+      ? `${service.name} in Dubai | ${service.h1.split("—")[0].trim()} · Creative Auto Services`
+      : "Service Not Found | Creative Auto Services Dubai",
     service
-      ? `${service.short} Dealer-level diagnostics, genuine OEM parts and transparent pricing from AED ${service.priceFrom} at Apex Auto Services, Al Quoz Industrial 4, Dubai. Free pickup and delivery upon approved estimate.`
-      : "This service page could not be found. Browse all workshop services at Apex Auto Services, Al Quoz Industrial 4, Dubai."
+      ? `${service.short} Dealer-level diagnostics, genuine OEM parts and transparent pricing at Creative Auto Services, Al Quoz, Dubai. Free inspection and free pickup upon approved estimate.`
+      : "This service page could not be found. Browse all workshop services at Creative Auto Services, Al Quoz, Dubai."
   );
 
   if (!service) {
@@ -60,16 +60,14 @@ export default function ServiceDetail() {
   const faqs = [
     {
       q: `How much does ${service.name.toLowerCase()} cost in Dubai?`,
-      a: core
-        ? `${PRICE_BADGE_TEXT}. ${PRICE_SUBTEXT}. ${service.labour}. ${service.parts}.`
-        : `${service.priceFrom > 0 ? `Indicative pricing starts from AED ${service.priceFrom}. ` : "Pricing is quoted per contract. "}${service.labour}. ${service.parts}. A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before any work begins.`,
+      a: `${PRICE_BADGE_TEXT}. ${PRICE_SUBTEXT}. We confirm every part number and labour item transparently on WhatsApp before any work begins.`,
     },
     {
       q: `How long does ${service.name.toLowerCase()} take?`,
       a: `${service.duration}. We confirm the expected completion time when we book you in and send WhatsApp updates at each stage of the work.`,
     },
     {
-      q: `Will this work at Apex Auto void my manufacturer warranty?`,
+      q: `Will this work at Creative Auto Services void my manufacturer warranty?`,
       a: "No. Under UAE Federal Consumer Protection Law No. 15 of 2020, servicing at an authorised independent workshop does not void your manufacturer warranty provided OEM guidelines and certified parts are used — which we document on every invoice.",
     },
   ];
@@ -84,7 +82,6 @@ export default function ServiceDetail() {
             name: service.name,
             description: service.short,
             slug: service.slug,
-            price: service.priceFrom,
           }),
           faqSchema(faqs),
         ]}
@@ -96,10 +93,10 @@ export default function ServiceDetail() {
         title={service.h1}
         sub={service.intro}
         image={imagesByCat[service.cat] || img.bays}
-        imageAlt={`${service.name} at Apex Auto Services, Al Quoz Industrial 4, Dubai`}
+        imageAlt={`${service.name} at Creative Auto Services, Al Quoz, Dubai`}
         primaryCta={{ to: bookingTarget, label: `Book ${core ? core.label : service.name}` }}
         waMessage={waMessages.service(service.name)}
-        disclaimer={`${core ? `${PRICE_BADGE_TEXT} — ${PRICE_SUBTEXT}. ` : service.priceFrom > 0 ? `Indicative pricing from AED ${service.priceFrom}. ` : ""}${disclaimers.pickup}`}
+        disclaimer={`${PRICE_BADGE_TEXT} — ${PRICE_SUBTEXT}. ${disclaimers.pickup}`}
       />
 
       <section className="border-b border-white/10 bg-ink-deep">
@@ -109,10 +106,14 @@ export default function ServiceDetail() {
               {
                 icon: Wallet,
                 label: "Starting price",
-                value: core ? `${PRICE_BADGE_TEXT} (${PRICE_SUBTEXT})` : service.priceFrom > 0 ? `AED ${service.priceFrom}` : "Contract",
+                value: `${PRICE_BADGE_TEXT} (${PRICE_SUBTEXT})`,
               },
               { icon: Clock, label: "Typical turnaround", value: service.duration },
-              { icon: Wrench, label: "Labour", value: service.labour },
+              {
+                icon: Wrench,
+                label: "Labour",
+                value: service.labour.replace(/AED\s*[\d,]+/gi, "AED ___"),
+              },
               { icon: AlertTriangle, label: "Parts", value: service.parts },
             ].map((item) => (
               <div key={item.label} className="rounded-2xl border border-white/10 bg-ink-surface p-5">

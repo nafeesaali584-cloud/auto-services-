@@ -4,18 +4,19 @@ export const DEMO_PHONE = (typeof import.meta !== 'undefined' && import.meta.env
 export const STUDIO_WA_LINK = "https://wa.me/971567100198?text=Hi%20Creative%20Auto%20Services%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.";
 
 export const site = {
-  name: "Apex Auto Services L.L.C",
-  shortName: "Apex Auto",
-  legalName: "Apex Auto Services L.L.C",
-  tagline: "Dubai's Premier Dealership Alternative for Luxury & German Car Repair",
+  name: "Creative Auto Services",
+  shortName: "Creative Auto",
+  legalName: "Creative Auto Services (Al Quoz, Dubai)",
+  tagline: "Dubai's Premier Dealership Alternative for Luxury & German Car Repair — Since 1998",
   street: "Al Quoz Industrial 4, 16 D Street",
   city: "Dubai",
   country: "United Arab Emirates",
   countryCode: "AE",
   addressFull: "Al Quoz Industrial 4, 16 D Street, Dubai, United Arab Emirates",
-  email: "service@apexauto.ae",
-  hours: "Monday – Sunday: 8:00 AM – 7:00 PM",
-  hoursShort: "Mon–Sun 8AM–7PM",
+  email: "info@creativeautoservices.ae",
+  website: "https://auto-services.nafeesaali.com",
+  hours: "Mon–Sat, 8:00 AM – 6:00 PM",
+  hoursShort: "Mon–Sat 8AM–6PM",
   phone: DEMO_PHONE,
   telHref: `tel:${DEMO_PHONE.replace(/\s+/g, '')}`,
   waNumber: DEMO_WA_NUMBER.replace(/\D/g, ''),
@@ -65,9 +66,9 @@ export const trustBadges = [
 
 export const disclaimers = {
   pickup: "Free pickup and delivery upon approved estimate.",
-  inspection: "Free vehicle inspection upon approval of repair estimate.",
+  inspection: "Free inspection with every repair — final quote confirmed after free inspection.",
   diagnostic:
-    "A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before any work begins.",
+    "Free inspection with every repair; final quote confirmed transparently after inspection.",
   warrantyLaw:
     "Under UAE Federal Consumer Protection Law No. 15 of 2020, servicing your vehicle at an authorised independent workshop does not void your manufacturer warranty where OEM guidelines and certified parts are used.",
 };

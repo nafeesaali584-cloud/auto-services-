@@ -25,6 +25,7 @@ import {
 import { formatBookingWhatsAppMessage, site, waBookingUrl } from "@/data/site";
 import { buildHomeBookingHref, requestBookingFocus } from "@/lib/bookingBus";
 import { trackEvent } from "@/lib/analytics";
+import { sendBookingWebhook } from "@/lib/bookingWebhook";
 
 const WELCOME_MSG = {
   id: "welcome",
@@ -442,12 +443,20 @@ export default function CreativeAutoChatbot() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-ga-tracked="true"
-                      onClick={() =>
+                      onClick={() => {
                         trackEvent("whatsapp_click", {
                           source: "chatbot_booking_complete",
                           service: msg.booking.service,
-                        })
-                      }
+                        });
+                        sendBookingWebhook({
+                          carModel: msg.booking.carModel,
+                          service: msg.booking.service,
+                          preferredDate: msg.booking.date,
+                          timeSlot: msg.booking.timeSlot,
+                          offer: "20% Off Labour + Free Pick-up",
+                          source: "24/7 Chatbot",
+                        });
+                      }}
                       className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-full bg-wa px-4 py-2 text-[12px] font-extrabold uppercase tracking-wide text-ink transition-colors hover:bg-wa-hover"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
@@ -592,19 +601,21 @@ export default function CreativeAutoChatbot() {
         </section>
       ) : null}
 
-      {/* Launcher Button */}
+      {/* Launcher Button — compact pill so it stays clear of cards and footer links */}
       <div className="ca-chatbot-launcher">
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-controls="creative-auto-chatbot"
-          className="flex min-h-[48px] items-center gap-2.5 rounded-full border border-gear/50 bg-[#0A0E11] px-4 py-2.5 text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] transition-transform duration-200 hover:scale-[1.03] hover:border-gear"
+          aria-label="Creative Auto 24/7 Assistant"
+          title="Creative Auto 24/7 Assistant"
+          className="flex min-h-[42px] items-center gap-1.5 rounded-full border border-gear/55 bg-[#0A0E11]/95 px-3 py-2 text-white shadow-[0_14px_34px_-10px_rgba(0,0,0,0.85)] backdrop-blur transition-transform duration-200 hover:scale-[1.03] hover:border-gear"
         >
           <span className="ca-chatbot-dot shrink-0" aria-hidden="true" />
           <MessageSquare className="h-4 w-4 text-gear" strokeWidth={2.5} />
-          <span className="text-[12.5px] font-extrabold tracking-tight sm:text-[13px]">
-            Creative Auto 24/7 Assistant
+          <span className="text-[11.5px] font-extrabold tracking-tight">
+            24/7
           </span>
         </button>
       </div>

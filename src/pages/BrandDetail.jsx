@@ -53,11 +53,11 @@ export default function BrandDetail() {
 
   usePageMeta(
     brand
-      ? `${brand.name} Repair & Service in Dubai | Specialist ${brand.name} Workshop · Al Quoz`
-      : "Brand Not Found | Apex Auto Services Dubai",
+      ? `${brand.name} Repair & Service in Dubai | Specialist ${brand.name} Workshop · Creative Auto Services`
+      : "Brand Not Found | Creative Auto Services Dubai",
     brand
-      ? `Expert ${brand.name} repair and service in Dubai. Certified ${brand.name} technicians, dealer-level diagnostic software, genuine OEM parts and free pickup upon approved estimate at Apex Auto Services, Al Quoz Industrial 4, Dubai.`
-      : "This brand page could not be found. Browse every marque serviced at Apex Auto Services, Al Quoz Industrial 4, Dubai."
+      ? `Expert ${brand.name} repair and service in Dubai. Certified ${brand.name} technicians, dealer-level diagnostic software, genuine OEM parts and free pickup upon approved estimate at Creative Auto Services, Al Quoz, Dubai.`
+      : "This brand page could not be found. Browse every marque serviced at Creative Auto Services, Al Quoz, Dubai."
   );
 
   if (!brand) {
@@ -103,7 +103,7 @@ export default function BrandDetail() {
         title={`Expert ${brand.name} Repair & Service Centre in Dubai`}
         sub={brand.intro}
         image={img.hero}
-        imageAlt={`${brand.name} specialist repair at Apex Auto Services in Al Quoz Industrial 4, Dubai`}
+        imageAlt={`${brand.name} specialist repair at Creative Auto Services in Al Quoz, Dubai`}
         primaryCta={{ to: "/appointment", label: `Book ${brand.name} Service` }}
         waMessage={waMessages.brand(brand.name)}
         waLabel="WhatsApp Specialist"
@@ -138,7 +138,7 @@ export default function BrandDetail() {
         <div className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10 lg:py-20">
           <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <Reveal>
-              <Eyebrow tone="light">Apex Auto Difference</Eyebrow>
+              <Eyebrow tone="light">Creative Auto Difference</Eyebrow>
               <h2 className="mt-6 text-balance text-2xl leading-tight text-ink sm:text-3xl">
                 {brand.name} expertise without the {brand.name} agency invoice.
               </h2>
@@ -254,7 +254,7 @@ export default function BrandDetail() {
                     Procedure
                   </div>
                   <div className="border-l border-white/10 px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-wider text-gear">
-                    Apex Auto
+                    Creative Auto
                   </div>
                   <div className="border-l border-white/10 px-4 py-3 font-mono text-[10px] font-bold uppercase tracking-wider text-white/50">
                     Agency dealers
@@ -264,7 +264,7 @@ export default function BrandDetail() {
                   <div key={row.label} className="grid grid-cols-3 border-b border-white/[0.07] last:border-b-0">
                     <div className="px-4 py-4 text-[13.5px] text-white/75">{row.label}</div>
                     <div className="border-l border-white/[0.07] bg-gear/[0.05] px-4 py-4 font-mono text-[13.5px] font-bold text-gear">
-                      From AED {row.value.toLocaleString()}
+                      Starting from AED ___
                     </div>
                     <div className="border-l border-white/[0.07] px-4 py-4 text-[13px] text-white/50">
                       Around 40% higher
@@ -347,9 +347,9 @@ export default function BrandDetail() {
             </div>
             <div className="grid gap-3 sm:grid-cols-3 lg:col-span-2">
               {[
-                { label: "Dynamic 4 Cylinder", price: "AED 2,150" },
-                { label: "Dynamic 6 Cylinder", price: "AED 3,570" },
-                { label: "Signature 8 Cylinder", price: "AED 6,350" },
+                { label: "Dynamic 4 Cylinder", price: "Starting from AED ___" },
+                { label: "Dynamic 6 Cylinder", price: "Starting from AED ___" },
+                { label: "Signature 8 Cylinder", price: "Starting from AED ___" },
               ].map((c) => (
                 <div key={c.label} className="rounded-2xl border border-black/[0.08] bg-white p-5">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-copymuted">{c.label}</p>

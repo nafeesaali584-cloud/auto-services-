@@ -40,7 +40,7 @@ export default function Footer() {
   return (
     <footer className="relative border-t border-white/10 bg-ink-deep bg-blueprint">
       <div className="hazard-strip h-1.5 w-full" />
-      <div className="mx-auto max-w-[1400px] px-5 py-14 lg:px-10 lg:py-16">
+      <div className="mx-auto max-w-[1400px] px-5 pb-36 pt-14 lg:px-10 lg:pb-36 lg:pr-16 lg:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
           <div>
             <Logo />
@@ -138,7 +138,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center lg:pr-12">
           <p className="text-[12px] text-white/45">
             © {new Date().getFullYear()} {site.legalName}. All rights reserved.
           </p>

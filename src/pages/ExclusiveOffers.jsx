@@ -1,5 +1,5 @@
 import React from "react";
-import { Gift, Check, ArrowRight } from "lucide-react";
+import { Gift, ArrowRight } from "lucide-react";
 import { offers } from "@/data/packages";
 import { localBusinessSchema, breadcrumbSchema } from "@/data/schema";
 import { img } from "@/data/images";
@@ -14,8 +14,8 @@ export default function ExclusiveOffers() {
   const crumb = [{ label: "Home", to: "/" }, { label: "Exclusive Offers" }];
 
   usePageMeta(
-    "Exclusive Offers Dubai | Free Inspection, Free Pickup & Delivery · Apex Auto",
-    "Current offers at Apex Auto Services Dubai — free vehicle inspection upon approval of repair estimate, free pickup and delivery upon approved estimate, free vehicle sanitising, free breakdown recovery, 30% labour discount for contract holders and a free summer AC performance check."
+    "Exclusive Offers Dubai | 20% Off Labour & Free Pickup · Creative Auto Services",
+    "Current offers at Creative Auto Services (Al Quoz, Dubai) — 20% off labour, free pick-up and delivery, free inspection with every repair, and complimentary vehicle sanitising."
   );
 
   return (
@@ -26,9 +26,9 @@ export default function ExclusiveOffers() {
         crumb={crumb}
         eyebrow="Complimentary Services & Current Offers"
         title="The things we include as standard — and the ones we add around them."
-        sub="Free vehicle inspection upon approval of your repair estimate, free pickup and delivery upon approved estimate across Dubai, complimentary sanitising with every service, and free breakdown recovery. These are not seasonal gimmicks; they are how we work."
+        sub="Free inspection with every repair, 20% off labour + free pick-up on workshop bookings, complimentary sanitising with every service, and free breakdown recovery. These are not seasonal gimmicks; they are how we work."
         image={img.ac}
-        imageAlt="Complimentary air conditioning performance check at Apex Auto Services Dubai"
+        imageAlt="Complimentary air conditioning performance check at Creative Auto Services Dubai"
         primaryCta={{ to: "/appointment", label: "Claim free inspection" }}
         waMessage={waMessages.inspection}
         disclaimer={`${disclaimers.inspection} ${disclaimers.pickup} ${disclaimers.diagnostic}`}
@@ -117,10 +117,9 @@ export default function ExclusiveOffers() {
             <div className="lg:col-span-2">
               <Eyebrow tone="light">Offer Conditions</Eyebrow>
               <p className="mt-5 text-[14.5px] leading-relaxed text-copymuted">
-                Offers are available to customers of Apex Auto Services in Dubai and are subject to the
-                terms stated on each offer card. Complimentary services apply once the related repair estimate has
-                been approved. A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before
-                any work begins. Offers cannot be combined with other promotions unless stated, and contractual
+                Offers are available to customers of Creative Auto Services (Al Quoz, Dubai) and are subject to the
+                terms stated on each offer card. Final quotes are confirmed transparently after our free
+                inspection. Offers cannot be combined with other promotions unless stated, and contractual
                 discounts apply only to active Dynamic or Signature contract holders.
               </p>
             </div>

@@ -42,8 +42,8 @@ export default function Appointment() {
   const crumb = [{ label: "Home", to: "/" }, { label: "Appointment" }];
 
   usePageMeta(
-    "Book A Car Service Appointment in Dubai | Free Pickup & Delivery · Apex Auto",
-    "Book your car service online at Apex Auto Services, Al Quoz Industrial 4, Dubai. Four-step booking, free pickup and delivery upon approved estimate across Dubai, free vehicle inspection upon approval of repair estimate, warranty on all parts."
+    "Book A Car Service Appointment in Dubai | Free Pickup & Delivery · Creative Auto Services",
+    "Book your car service online at Creative Auto Services (Al Quoz, Dubai). Open Mon–Sat, 8:00 AM – 6:00 PM. Free pickup and delivery upon approved estimate across Dubai, free inspection with every repair, warranty on all parts."
   );
 
   return (
@@ -52,11 +52,11 @@ export default function Appointment() {
 
       <PageHero
         crumb={crumb}
-        eyebrow="Online Booking · Al Quoz Industrial 4"
+        eyebrow="Online Booking · Al Quoz, Dubai · Since 1998"
         title="Book an appointment — free pickup & delivery upon approved estimate across Dubai."
         sub="Four short steps: your vehicle, the service you need, your preferred slot, and whether we collect the car or you drop it off. A service advisor confirms within 60 minutes during workshop hours, and you receive an itemised estimate on WhatsApp before any work begins."
         image={img.diagnostics}
-        imageAlt="Technician booking a diagnostic appointment at Apex Auto Services, Dubai"
+        imageAlt="Technician booking a diagnostic appointment at Creative Auto Services, Dubai"
         waMessage={waMessages.booking}
         waLabel="WhatsApp your booking"
         disclaimer={`${disclaimers.pickup} ${disclaimers.inspection} ${disclaimers.diagnostic}`}

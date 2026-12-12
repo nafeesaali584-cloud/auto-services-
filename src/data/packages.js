@@ -19,7 +19,7 @@ export const contractPackages = [
     slug: "dynamic-4",
     family: "Dynamic Service Contract",
     cylinders: "4 Cylinder",
-    price: 2150,
+    priceLabel: "AED ___",
     best: false,
     summary:
       "Essential dealer-grade coverage for 4-cylinder luxury and premium vehicles covering 50,000 KM.",
@@ -28,7 +28,7 @@ export const contractPackages = [
     slug: "dynamic-6",
     family: "Dynamic Service Contract",
     cylinders: "6 Cylinder",
-    price: 3570,
+    priceLabel: "AED ___",
     best: true,
     summary:
       "Our most popular contract — covers 6-cylinder German and Japanese platforms for 50,000 KM.",
@@ -37,7 +37,7 @@ export const contractPackages = [
     slug: "dynamic-8",
     family: "Dynamic Service Contract",
     cylinders: "8 Cylinder",
-    price: 3950,
+    priceLabel: "AED ___",
     best: false,
     summary:
       "For V8 American and luxury platforms — full periodic coverage with no annual commitment.",
@@ -46,7 +46,7 @@ export const contractPackages = [
     slug: "signature-4",
     family: "Signature Service Contract",
     cylinders: "4 Cylinder",
-    price: 4450,
+    priceLabel: "AED ___",
     best: false,
     summary:
       "Signature tier with extended specialist inspections, premium fluids and priority workshop slots.",
@@ -55,7 +55,7 @@ export const contractPackages = [
     slug: "signature-6",
     family: "Signature Service Contract",
     cylinders: "6 Cylinder",
-    price: 5450,
+    priceLabel: "AED ___",
     best: false,
     summary:
       "Priority 6-cylinder contract with deeper diagnostic cycles and dedicated service advisor.",
@@ -64,7 +64,7 @@ export const contractPackages = [
     slug: "signature-8",
     family: "Signature Service Contract",
     cylinders: "8 Cylinder",
-    price: 6350,
+    priceLabel: "AED ___",
     best: false,
     summary:
       "Our most comprehensive contract for V8, V10 and V12 luxury platforms in Dubai.",
@@ -82,8 +82,8 @@ export const offers = [
   {
     title: "Free Vehicle Inspection",
     tag: "Always On",
-    body: "Free vehicle inspection upon approval of repair estimate — 150-point visual and diagnostic check before any work is authorised.",
-    terms: "Applicable on approval of the repair estimate. AED 300 minimum diagnostic fee disclosed before work begins.",
+    body: "Free inspection with every repair — 150-point visual and diagnostic check before any work is authorised.",
+    terms: "Final quote confirmed after free inspection before work begins.",
   },
   {
     title: "Free Pickup & Delivery Across Dubai",

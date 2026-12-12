@@ -10,21 +10,21 @@ const team = [
     role: "Master technician",
     years: "18+ years",
     image: "/images/team1.png",
-    alt: "Master technician specialising in engine and drivetrain repair at Apex Auto workshop in Dubai",
+    alt: "Master technician specialising in engine and drivetrain repair at Creative Auto Services workshop in Dubai",
   },
   {
     discipline: "Electrical & Diagnostics",
     role: "Diagnostics specialist",
     years: "12+ years",
     image: "/images/team2.png",
-    alt: "Automotive electrician carrying out computerised diagnostics at Apex Auto workshop in Dubai",
+    alt: "Automotive electrician carrying out computerised diagnostics at Creative Auto Services workshop in Dubai",
   },
   {
     discipline: "Body, Paint & Trim",
     role: "Refinishing specialist",
     years: "15+ years",
     image: "/images/team3.png",
-    alt: "Bodywork and paint specialist refinishing a car panel at Apex Auto workshop in Dubai",
+    alt: "Bodywork and paint specialist refinishing a car panel at Creative Auto Services workshop in Dubai",
   },
 ];
 

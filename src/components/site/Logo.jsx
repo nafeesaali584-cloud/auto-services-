@@ -18,10 +18,10 @@ export default function Logo({ tone = "dark", className }) {
       </div>
       <div className="flex flex-col leading-none">
         <span className={cn("font-heading text-[17px] font-black tracking-wider uppercase", isLight ? "text-ink" : "text-white")}>
-          APEX<span className="text-gear">AUTO</span>
+          CREATIVE<span className="text-gear">AUTO</span>
         </span>
         <span className={cn("mt-1 font-mono text-[9px] font-bold tracking-widest uppercase", isLight ? "text-copymuted" : "text-white/50")}>
-          DUBAI · LUXURY GARAGE
+          AL QUOZ, DUBAI · SINCE 1998
         </span>
       </div>
     </Link>

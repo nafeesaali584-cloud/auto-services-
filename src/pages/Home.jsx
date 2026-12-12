@@ -25,8 +25,8 @@ import FinalConversion from "@/components/home/FinalConversion";
 
 export default function Home() {
   usePageMeta(
-    "Apex Auto Services | Luxury Car Repair & Service in Al Quoz, Dubai",
-    "Dubai's dealership alternative for luxury car repair, transmission rebuilds, engine overhaul and AC service in Al Quoz Industrial 4. 40% less than dealership prices, free pickup and delivery upon approved estimate. Call +971 4 324 5000."
+    "Creative Auto Services | Luxury Car Repair & Service in Al Quoz, Dubai",
+    "Creative Auto Services (Al Quoz, Dubai — since 1998): dealership-grade luxury car repair, transmission rebuilds, engine overhaul and AC service. Open Mon–Sat, 8:00 AM – 6:00 PM. Call +971 4 324 5000."
   );
 
   return (

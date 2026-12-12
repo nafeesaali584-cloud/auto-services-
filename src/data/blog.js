@@ -770,7 +770,7 @@ A compressor that has been compensating for a leaking spring for months is runni
 
 ## How we diagnose it
 
-We start with the vehicle parked at ride height, measure each corner, then leave the car and re-measure after a set interval to map the leak rate. Soap solution at the bellows folds and unions finds external leaks. A scan tool with suspension live data shows compressor run time, valve activity and stored fault codes, and we check compressor duty cycle before condemning it. Diagnosis is quoted transparently, and the AED 300 minimum diagnostic / inspection fee is disclosed before we begin.
+We start with the vehicle parked at ride height, measure each corner, then leave the car and re-measure after a set interval to map the leak rate. Soap solution at the bellows folds and unions finds external leaks. A scan tool with suspension live data shows compressor run time, valve activity and stored fault codes, and we check compressor duty cycle before condemning it. Diagnosis is quoted transparently, with free inspection on every approved repair.
 
 ## Why Dubai makes it worse
 
@@ -817,7 +817,7 @@ Hydraulic height control on Land Cruiser, Prado and LX models works hard during 
 
 ## How to book it
 
-If your car runs any form of active suspension, book a pressure and fluid assessment before a warning light or a collapsed corner forces the issue. The minimum diagnostic / inspection fee of AED 300 is disclosed up front, and a full report with photographs comes back to you on WhatsApp before any work proceeds.`,
+If your car runs any form of active suspension, book a pressure and fluid assessment before a warning light or a collapsed corner forces the issue. We include a free inspection with every repair, and a full report with photographs comes back to you on WhatsApp before any work proceeds.`,
   },
   {
     slug: "pre-dune-bashing-4x4-inspection-guide-uae",

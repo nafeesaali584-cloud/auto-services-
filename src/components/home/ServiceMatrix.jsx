@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Check, Wrench, Snowflake, Zap, Hammer, Sparkles, BatteryCharging, Phone } from "lucide-react";
 import { getService } from "@/data/services";
-import { CORE_SERVICES, getCoreServiceBySlug } from "@/data/coreServices";
+import { CORE_SERVICES, PRICE_BADGE_TEXT, PRICE_SUBTEXT, getCoreServiceBySlug } from "@/data/coreServices";
 import { img } from "@/data/images";
 import { site } from "@/data/site";
 import { requestBookingFocus } from "@/lib/bookingBus";
@@ -15,7 +15,7 @@ const showcase = [
   { slug: "car-ac-services", num: "02", icon: Snowflake, image: img.ac, alt: "Car air conditioning service and re-gasing in Dubai" },
   { slug: "scanning-diagnostics", num: "03", icon: Zap, image: img.diagnostics, alt: "Computerised diagnostic scan on a luxury car in Dubai" },
   { slug: "body-work", num: "04", icon: Hammer, image: img.paint, alt: "Bodywork and paint correction on a luxury car in Dubai" },
-  { slug: "car-detailing", num: "05", icon: Sparkles, image: img.bays, alt: "Car detailing and polishing inside Apex Auto workshop" },
+  { slug: "car-detailing", num: "05", icon: Sparkles, image: img.bays, alt: "Car detailing and polishing inside Creative Auto Services workshop" },
   { slug: "battery-services", num: "06", icon: BatteryCharging, image: img.gearbox, alt: "EV and battery service bay in Al Quoz, Dubai" },
 ];
 
@@ -58,7 +58,7 @@ export default function ServiceMatrix() {
 
         <OfferSyncStrip className="mt-8" />
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:pr-14">
           {CORE_SERVICES.map((core) => (
             <div key={core.key} className="ca-core-card flex flex-col p-5">
               <div className="flex items-start justify-between gap-2">
@@ -84,7 +84,7 @@ export default function ServiceMatrix() {
               <button
                 type="button"
                 onClick={() => requestBookingFocus({ service: core.label })}
-                className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-gear px-4 py-2 text-[12px] font-extrabold uppercase tracking-[0.1em] text-ink transition-colors hover:bg-gear-hover"
+                className="mt-4 inline-flex w-fit min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-gear px-3.5 py-2 text-[11.5px] font-extrabold uppercase tracking-[0.08em] text-ink transition-colors hover:bg-gear-hover"
               >
                 Book This Service
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={2.6} />
@@ -178,9 +178,7 @@ export default function ServiceMatrix() {
                     <span className="text-[12.5px] uppercase tracking-wide text-white/45">
                       {tabCore
                         ? `${tabCore.priceBadge} · ${tabCore.subText}`
-                        : [service.priceFrom ? `From AED ${service.priceFrom}` : null, service.duration]
-                            .filter(Boolean)
-                            .join(" · ")}
+                        : `${PRICE_BADGE_TEXT} · ${PRICE_SUBTEXT}`}
                     </span>
                   </div>
                 </div>

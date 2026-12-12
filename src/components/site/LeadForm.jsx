@@ -3,7 +3,7 @@ import { Loader2, Check, Send } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
 import { services } from "@/data/services";
 import { brands } from "@/data/brands";
-import { site, waLink, waMessages } from "@/data/site";
+import { site, waLink } from "@/data/site";
 import { Eyebrow, Disclaimer } from "./primitives";
 
 const countryCodes = [
@@ -260,7 +260,7 @@ export default function LeadForm({
         </div>
 
         <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
-          <Disclaimer>AED 300 minimum diagnostic / inspection fee, disclosed before any work begins.</Disclaimer>
+          <Disclaimer>Free inspection with every repair — final quote confirmed after free inspection.</Disclaimer>
           <Disclaimer>Free pickup and delivery upon approved estimate.</Disclaimer>
         </div>
       </div>

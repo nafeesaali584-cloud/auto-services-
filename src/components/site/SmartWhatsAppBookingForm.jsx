@@ -16,6 +16,7 @@ import {
 import { disclaimers, formatBookingWhatsAppMessage, site, waBookingUrl } from "@/data/site";
 import { BOOKING_SELECT_EVENT } from "@/lib/bookingBus";
 import { trackEvent } from "@/lib/analytics";
+import { sendBookingWebhook } from "@/lib/bookingWebhook";
 
 const inputBase =
   "w-full rounded-xl border border-white/12 bg-white/[0.05] px-4 py-3 text-[15px] text-white placeholder-white/35 outline-none transition-colors focus:border-gear";
@@ -136,6 +137,15 @@ export default function SmartWhatsAppBookingForm() {
     trackEvent("whatsapp_click", {
       source: "smart_whatsapp_booking_form",
       service,
+    });
+
+    sendBookingWebhook({
+      carModel,
+      service,
+      preferredDate: date,
+      timeSlot,
+      offer: applyOffer ? "20% Off Labour + Free Pick-up" : "None",
+      source: "Website Booking Form",
     });
 
     setSubmitted(true);

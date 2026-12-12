@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: "How are contract tiers priced?",
-    a: "By cylinder count: 4, 6 and 8 cylinder. Dynamic starts at AED 2,150 and Signature at AED 4,450, with 6 and 8 cylinder tiers priced above those. Final pricing is confirmed against your vehicle model and usage pattern.",
+    a: "By cylinder count: 4, 6 and 8 cylinder across Dynamic and Signature tiers — starting from AED ___, with final pricing confirmed after free inspection against your vehicle model and usage pattern.",
   },
 ];
 
@@ -51,8 +51,8 @@ export default function ServiceContracts() {
   const crumb = [{ label: "Home", to: "/" }, { label: "Service Contracts" }];
 
   usePageMeta(
-    "Car Service Contracts Dubai | Dynamic & Signature Packages from AED 2,150",
-    "Dynamic and Signature service contracts from Apex Auto Services, Dubai. 50,000 KM coverage with no annual commitment — 3 minor and 2 major services, free pre-purchase inspection, free recovery, free pickup and delivery, wheel alignment and 30% off labour."
+    "Car Service Contracts Dubai | Dynamic & Signature Packages · Creative Auto Services",
+    "Dynamic and Signature service contracts from Creative Auto Services (Al Quoz, Dubai). 50,000 KM coverage with no annual commitment — 3 minor and 2 major services, free pre-purchase inspection, free recovery, free pickup and delivery, wheel alignment and 30% off labour."
   );
 
   return (
@@ -63,17 +63,17 @@ export default function ServiceContracts() {
         crumb={crumb}
         eyebrow="Maintenance Contracts · Dynamic & Signature"
         title="Lock in 50,000 KM of dealer-grade servicing — with no annual commitment."
-        sub="Our Dynamic and Signature contracts spread the cost of manufacturer-scheduled maintenance across 50,000 KM, with priority workshop access, free breakdown recovery, free pickup and delivery, wheel alignment and standing discounts. One price, everything scheduled, nothing skipped."
+        sub="Our Dynamic and Signature contracts spread the cost of manufacturer-scheduled maintenance across 50,000 KM, with priority workshop access, free breakdown recovery, free pickup and delivery, wheel alignment and standing discounts. One transparent plan, everything scheduled, nothing skipped."
         image={img.bays}
-        imageAlt="Scheduled servicing bays at Apex Auto Services, Al Quoz Industrial 4, Dubai"
+        imageAlt="Scheduled servicing bays at Creative Auto Services, Al Quoz, Dubai"
         primaryCta={{ to: "/appointment", label: "Start a contract" }}
         waMessage={waMessages.inspection}
-        disclaimer={`${disclaimers.pickup} ${disclaimers.inspection} ${disclaimers.diagnostic}`}
+        disclaimer={`${disclaimers.pickup} ${disclaimers.inspection}`}
         stats={[
           { value: "50,000 KM", label: "Coverage Per Contract" },
           { value: "5", label: "Services Included" },
           { value: "30%", label: "Off Labour For Holders" },
-          { value: "AED 2,150", label: "Dynamic Starting Price" },
+          { value: "AED ___", label: "Starting Contract Price" },
         ]}
       />
 
@@ -165,7 +165,7 @@ export default function ServiceContracts() {
                   <p className="font-mono text-[10px] uppercase tracking-wider text-copymuted">{p.family}</p>
                   <p className="mt-1 font-heading text-[15px] font-bold text-ink">{p.cylinders}</p>
                 </div>
-                <p className="font-mono text-[14px] font-bold text-ink">AED {p.price.toLocaleString()}</p>
+                <p className="font-mono text-[14px] font-bold text-ink">Starting from {p.priceLabel}</p>
               </div>
             ))}
           </div>

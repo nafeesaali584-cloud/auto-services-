@@ -52,22 +52,22 @@
   border-radius: 1rem;
 }
 
-/* Floating 24/7 Chatbot Widget — positioned clear of MobileActionBar & desktop FloatingStack */
+/* Floating 24/7 Chatbot Widget — compact right-edge clearance over MobileActionBar & stacked with FloatingStack */
 .ca-chatbot-launcher {
   position: fixed;
-  right: 1rem;
-  bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  right: 0.75rem;
+  bottom: calc(5.15rem + env(safe-area-inset-bottom, 0px));
   z-index: 75;
 }
 
 .ca-chatbot-panel {
   position: fixed;
-  right: 1rem;
-  bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+  right: 0.75rem;
+  bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
   z-index: 80;
-  width: calc(100vw - 2rem);
-  max-width: 380px;
-  max-height: min(560px, calc(100dvh - 11rem));
+  width: calc(100vw - 1.5rem);
+  max-width: 372px;
+  max-height: min(540px, calc(100dvh - 10.5rem));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -81,14 +81,14 @@
 
 @media (min-width: 1024px) {
   .ca-chatbot-launcher {
-    right: 5.25rem;
-    bottom: 1.5rem;
+    right: 0.75rem;
+    bottom: 1rem;
   }
 
   .ca-chatbot-panel {
-    right: 5.25rem;
-    bottom: 5.5rem;
-    max-height: min(580px, calc(100dvh - 7.5rem));
+    right: 0.75rem;
+    bottom: 4.5rem;
+    max-height: min(560px, calc(100dvh - 6.5rem));
   }
 }
 

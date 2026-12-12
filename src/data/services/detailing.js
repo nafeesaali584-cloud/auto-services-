@@ -8,7 +8,7 @@ export const detailingServices = [
     short: "Full interior and exterior detailing, paint correction and protection.",
     h1: "Car Detailing in Dubai — Paint Correction, Protection and Interior Restoration",
     intro:
-      "Detailing at Apex Auto means measured paint correction and genuine protection, not a wash and a wax. We decontaminate, correct defects under inspection lighting, and protect the surface so the finish survives the UAE sun for longer.",
+      "Detailing at Creative Auto Services means measured paint correction and genuine protection, not a wash and a wax. We decontaminate, correct defects under inspection lighting, and protect the surface so the finish survives the UAE sun for longer.",
     climate:
       "Dubai detailing has one job above all others: manage UV. Without real UV protection, clearcoat oxidises, trim chalks and interiors crack. We use products and processes built for this climate.",
     protocol: [
@@ -547,7 +547,7 @@ export const detailingServices = [
     brandsNote:
       "Mobile work suits accessible repairs on most vehicles; internal engine, transmission and body work moves to our Al Quoz facility where lifts, machining and controlled conditions are available.",
     priceFrom: 349,
-    labour: "Mobile call-out from AED 300 within Dubai, credited toward approved repairs",
+    labour: "Mobile call-out from AED ___ within Dubai — final quote confirmed after inspection",
     parts: "Parts supplied from workshop stock with OEM part numbers on your invoice",
     duration: "Same day, subject to slot availability",
   },
@@ -577,7 +577,7 @@ export const detailingServices = [
       "Wheel alignment, free car wash, 30% labour discount and 5% spare-parts discount",
     ],
     brandsNote:
-      "Contract tiers are priced by cylinder count (4, 6 and 8 cylinder) covering German, American, British, Italian and Japanese platforms from AED 2,150.",
+      "Contract tiers are structured by cylinder count (4, 6 and 8 cylinder) covering German, American, British, Italian and Japanese platforms starting from AED ___.",
     priceFrom: 2150,
     labour: "Contract labour fully included in the package price for 50,000 KM",
     parts: "Engine oil, filters and consumables included; major component repairs quoted separately",

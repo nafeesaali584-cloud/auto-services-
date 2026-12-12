@@ -72,8 +72,7 @@ export default function JourneySteps() {
         </div>
 
         <p className="mt-10 font-mono text-[11px] uppercase tracking-wide text-white/45">
-          Free vehicle inspection upon approval of repair estimate · AED 300 minimum diagnostic fee disclosed
-          before work begins
+          Free inspection with every repair · Final quote confirmed after free inspection
         </p>
       </div>
     </section>

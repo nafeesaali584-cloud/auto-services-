@@ -33,7 +33,7 @@ const slides = [
     text: "Diagnostics, transmission rebuilds, engine overhaul, bodywork and paint — all under one roof, with genuine parts and a written warranty.",
     highlights: ["Certified Technicians", "Genuine Parts", "Transparent Pricing"],
     image: img.bays,
-    alt: "Luxury cars on hydraulic lifts inside Apex Auto Services workshop in Al Quoz, Dubai",
+    alt: "Luxury cars on hydraulic lifts inside Creative Auto Services workshop in Al Quoz, Dubai",
     primary: { label: "Book Appointment", to: "/appointment" },
     secondary: { label: "Explore Services", to: "/services" },
   },
@@ -152,7 +152,7 @@ export default function HeroCarousel() {
           </div>
         </div>
 
-        <div className="mt-12 flex items-center justify-between gap-6 border-t border-white/12 pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-start gap-6 border-t border-white/12 pt-6">
           <div className="flex items-center gap-2.5">
             {slides.map((s, i) => (
               <button

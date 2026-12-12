@@ -289,7 +289,7 @@ export const acBodyServices = [
     brandsNote:
       "We run brand-specific platforms for Mercedes (XENTRY), BMW (ISTA), Audi/Volkswagen (ODIS), Porsche (PIWIS) and Land Rover (Pathfinder), plus full coverage for American, Japanese and Italian marques.",
     priceFrom: 350,
-    labour: "Diagnostic from AED 300 credited toward approved repairs",
+    labour: "Diagnostic from AED ___ — final quote confirmed after free inspection",
     parts: "Modules and sensors quoted only after component-level diagnosis",
     duration: "2 to 4 hours",
   },

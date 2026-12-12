@@ -39,11 +39,11 @@ export default function PricingPackages({ showInclusions = true, heading, sub })
                   {p.family}
                 </p>
                 <h3 className="mt-3 text-2xl text-white">{p.cylinders}</h3>
-                <p className="mt-4 font-heading text-4xl font-extrabold text-gear">
-                  AED {p.price.toLocaleString()}
+                <p className="mt-4 font-heading text-3xl font-extrabold text-gear sm:text-4xl">
+                  Starting from {p.priceLabel}
                 </p>
                 <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-white/50">
-                  Starting price · 50,000 KM coverage
+                  Final quote confirmed after free inspection · 50,000 KM coverage
                 </p>
                 <p className="mt-5 flex-1 text-[13.5px] leading-relaxed text-white/65">{p.summary}</p>
                 <Link

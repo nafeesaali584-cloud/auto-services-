@@ -2,16 +2,18 @@ import { site, areasServed, disclaimers } from "./site";
 import { services } from "./services";
 import { brands } from "./brands";
 
+const BASE_URL = site.website || "https://auto-services.nafeesaali.com";
+
 export const localBusinessSchema = () => [
   {
     "@context": "https://schema.org",
     "@type": "AutoRepair",
-    "@id": `${site.website || "https://www.apexauto.ae"}/#autorepair`,
+    "@id": `${BASE_URL}/#autorepair`,
     name: site.name,
     alternateName: site.shortName,
     description:
-      "Dealership alternative for luxury car repair, transmission rebuilds, engine overhaul and air conditioning service in Al Quoz Industrial 4, Dubai. Advanced diagnostics, genuine OEM parts and free pickup and delivery upon approved estimate.",
-    url: "https://www.apexauto.ae/",
+      "Dealership alternative since 1998 for luxury car repair, transmission rebuilds, engine overhaul and air conditioning service in Al Quoz, Dubai. Advanced diagnostics, genuine OEM parts and free pickup and delivery upon approved estimate.",
+    url: `${BASE_URL}/`,
     telephone: site.phone,
     email: site.email,
     priceRange: site.priceRange,
@@ -29,9 +31,9 @@ export const localBusinessSchema = () => [
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         opens: "08:00",
-        closes: "19:00",
+        closes: "18:00",
       },
     ],
     aggregateRating: {
@@ -58,9 +60,9 @@ export const localBusinessSchema = () => [
   {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://www.apexauto.ae/#localbusiness",
+    "@id": `${BASE_URL}/#localbusiness`,
     name: site.name,
-    image: "https://www.apexauto.ae/images/hero.png",
+    image: `${BASE_URL}/images/hero.png`,
     telephone: site.phone,
     priceRange: site.priceRange,
     currenciesAccepted: "AED",
@@ -71,11 +73,10 @@ export const localBusinessSchema = () => [
       addressCountry: "AE",
     },
     geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
-    openingHours: "Mo-Su 08:00-19:00",
+    openingHours: "Mo-Sa 08:00-18:00",
     additionalProperty: [
       { "@type": "PropertyValue", name: "Free pickup and delivery", value: disclaimers.pickup },
       { "@type": "PropertyValue", name: "Free inspection", value: disclaimers.inspection },
-      { "@type": "PropertyValue", name: "Diagnostic fee", value: disclaimers.diagnostic },
     ],
   },
 ];
@@ -87,26 +88,19 @@ export const breadcrumbSchema = (items) => ({
     "@type": "ListItem",
     position: i + 1,
     name: item.label,
-    item: `https://www.apexauto.ae${item.to || ""}`,
+    item: `${BASE_URL}${item.to || ""}`,
   })),
 });
 
-export const serviceSchema = ({ name, description, slug, price }) => ({
+export const serviceSchema = ({ name, description, slug }) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name,
   description,
   serviceType: name,
-  url: `https://www.apexauto.ae/services/${slug}`,
+  url: `${BASE_URL}/services/${slug}`,
   provider: { "@type": "AutoRepair", name: site.name, telephone: site.phone },
   areaServed: { "@type": "City", name: "Dubai" },
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "AED",
-    price: String(price),
-    availability: "https://schema.org/InStock",
-    url: `https://www.apexauto.ae/services/${slug}`,
-  },
 });
 
 export const brandSchema = ({ name, description, slug }) => ({
@@ -115,7 +109,7 @@ export const brandSchema = ({ name, description, slug }) => ({
   name: `${name} Repair & Service in Dubai`,
   description,
   serviceType: `${name} repair`,
-  url: `https://www.apexauto.ae/brands/${slug}`,
+  url: `${BASE_URL}/brands/${slug}`,
   provider: { "@type": "AutoRepair", name: site.name, telephone: site.phone },
   areaServed: { "@type": "City", name: "Dubai" },
 });

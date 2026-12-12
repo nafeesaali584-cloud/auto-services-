@@ -6,7 +6,7 @@ export const faqCategories = [
       "What UAE consumer protection law actually says about servicing your car at an independent workshop.",
     items: [
       {
-        q: "Will servicing my car at Apex Auto void my manufacturer warranty?",
+        q: "Will servicing my car at Creative Auto Services void my manufacturer warranty?",
         a: "No. Under UAE Federal Consumer Protection Law No. 15 of 2020, servicing your vehicle at an authorised independent workshop does not void your manufacturer warranty, provided the work follows OEM guidelines and certified parts are used. We document every part number and procedure on your invoice so your service history stands up to any scrutiny.",
       },
       {
@@ -30,7 +30,7 @@ export const faqCategories = [
     items: [
       {
         q: "How much does a diagnostic or inspection cost?",
-        a: "A minimum diagnostic / inspection fee of AED 300 applies and is disclosed before any work begins. Where the diagnostic leads to an approved repair, the fee is credited toward that repair. Complex transmission or electrical fault tracing may require additional diagnostic time, which we confirm with you first.",
+        a: "We include a free inspection with every repair, and your final quote is confirmed after free inspection before any work begins. Complex transmission or electrical fault tracing may require dedicated diagnostic bench time, which we confirm with you transparently on WhatsApp first.",
       },
       {
         q: "Are there any hidden charges?",
@@ -119,7 +119,7 @@ export const faqCategories = [
       },
       {
         q: "What are your opening hours?",
-        a: "We are open Monday to Sunday from 8:00 AM to 7:00 PM. Outside these hours, WhatsApp messages and booking requests are monitored, and we respond first thing the next morning.",
+        a: "We are open Mon–Sat, 8:00 AM – 6:00 PM. After-hours & Sunday bookings are captured with full details and confirmed first thing next morning.",
       },
     ],
   },

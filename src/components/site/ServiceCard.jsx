@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Clock, Wrench } from "lucide-react";
-import { getCoreServiceBySlug } from "@/data/coreServices";
+import { getCoreServiceBySlug, PRICE_BADGE_TEXT, PRICE_SUBTEXT } from "@/data/coreServices";
 import { buildHomeBookingHref } from "@/lib/bookingBus";
 import { cn } from "@/lib/utils";
 
@@ -84,17 +84,22 @@ export default function ServiceCard({ service, index, tone = "dark" }) {
 
       <div
         className={cn(
-          "mt-6 flex items-center justify-between gap-4 border-t pt-4",
+          "mt-6 border-t pt-4",
           tone === "dark" ? "border-white/10" : "border-black/10"
         )}
       >
-        <span className="font-mono text-[12px] font-bold uppercase tracking-wider text-gear">
-          {service.priceFrom > 0 ? `From AED ${service.priceFrom}` : "Contract pricing"}
-        </span>
-        <span className={cn("flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider", tone === "dark" ? "text-white/40" : "text-copymuted")}>
-          <Clock className="h-3 w-3" />
-          {service.duration.split("·")[0].trim()}
-        </span>
+        <div className="flex items-center justify-between gap-3">
+          <span className={cn("ca-price-badge", tone === "light" && "ca-price-badge--light")}>
+            {service.priceFrom > 0 ? PRICE_BADGE_TEXT : "Contract · AED ___"}
+          </span>
+          <span className={cn("flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider", tone === "dark" ? "text-white/40" : "text-copymuted")}>
+            <Clock className="h-3 w-3" />
+            {service.duration.split("·")[0].trim()}
+          </span>
+        </div>
+        <p className={cn("mt-2 text-[11px] italic", tone === "dark" ? "text-white/50" : "text-copymuted")}>
+          {PRICE_SUBTEXT}
+        </p>
       </div>
 
       {service.hub ? (
