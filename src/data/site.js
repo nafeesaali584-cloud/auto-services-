@@ -1,5 +1,5 @@
 // DEMO CONFIGURATION
-export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "923184274017";
+export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "971567100198";
 export const DEMO_PHONE = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_PHONE) || "+971 4 324 5000";
 export const STUDIO_WA_LINK = `https://wa.me/${DEMO_WA_NUMBER}?text=Hi%20Creative%20Auto%20Services%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.`;
 
@@ -20,6 +20,10 @@ export const site = {
   phone: DEMO_PHONE,
   telHref: `tel:${DEMO_PHONE.replace(/\s+/g, '')}`,
   waNumber: DEMO_WA_NUMBER.replace(/\D/g, ''),
+  waDisplay:
+    DEMO_WA_NUMBER.replace(/\D/g, '') === "971567100198"
+      ? "+971 56 710 0198"
+      : `+${DEMO_WA_NUMBER.replace(/\D/g, '')}`,
   mapEmbed:
     "https://www.google.com/maps?q=Al%20Quoz%20Industrial%204%2C%20Dubai&output=embed",
   mapLink:

@@ -450,7 +450,7 @@ export default function SmartWhatsAppBookingForm() {
                 Ready Message Preview
               </span>
               <span className="font-mono text-[10px] text-white/55">
-                Preview Destination: +{site.waNumber}
+                Preview Destination: {site.waDisplay}
               </span>
             </div>
             <pre className="mt-2.5 whitespace-pre-wrap break-words font-body text-[12.5px] leading-relaxed text-white/85">
