@@ -1,6 +1,6 @@
 export const BOOKING_WEBHOOK_URL =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_BOOKING_WEBHOOK_URL) ||
-  "https://nafeesasales.app.n8n.cloud/webhook-test/creative-auto-booking-preview-8f4a2d91";
+  "https://nafeesasales.app.n8n.cloud/webhook/creative-auto-booking-preview-8f4a2d91";
 
 export const GARAGE_BOOKING_WEBHOOK_URL = BOOKING_WEBHOOK_URL;
 
