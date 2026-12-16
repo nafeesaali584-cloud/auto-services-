@@ -11,7 +11,7 @@ export default function ConceptBanner() {
         <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11.5px] font-medium leading-relaxed text-white/90 sm:text-[13px]">
           <span className="inline-flex items-center gap-1 rounded-full border border-gear/30 bg-gear/15 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-gear sm:text-[10px]">
             <Sparkles className="h-3 w-3" />
-            Concept Demo
+            CONCEPT DEMO / PREVIEW
           </span>
           <span>Live Garage Website Concept by</span>
           <a

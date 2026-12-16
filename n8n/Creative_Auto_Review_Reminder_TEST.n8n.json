@@ -1,0 +1,163 @@
+{
+  "name": "Creative Auto - Review + 90-Day Reminder (TEST - INACTIVE)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Review + 90-day reminder TEST\nINACTIVE. All send/update nodes DISABLED.\nOnly run after booking flow is approved. Never send to a real customer in preview.",
+        "height": 180,
+        "width": 480
+      },
+      "id": "2998f332-7557-4976-be7d-60294ae2b075",
+      "name": "README - REVIEW TEST ONLY",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -650,
+        -240
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "277c2e54-42a7-432d-912b-27f94b84fc1b",
+      "name": "Manual Trigger (TEST)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "1u9Q3SDzYPtEM16V_a9zXxZ87IYOf5rwy-_fw2YrnUes",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Bookings",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "30270452-ba2c-4388-8c5a-ae08482d4279",
+      "name": "Read Bookings Sheet - DISABLED",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -180,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const today = new Date().toISOString().slice(0,10);\nreturn $input.all().map(item => {\n const r=item.json;\n const review_due = r.Status==='Job Completed' && Boolean(r.Customer_Email) && !r.Review_Sent;\n const reminder_due = r.Reminder_Date===today && r.Reminder_Sent!=='Yes' && Boolean(r.Customer_Email);\n return {json:{...r,review_due,reminder_due}};\n}).filter(x=>x.json.review_due||x.json.reminder_due);"
+      },
+      "id": "65ef5333-7f4c-425e-be6e-946593129d1a",
+      "name": "Eligible Review / Reminder?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "hello@nafeesaali.com",
+        "toEmail": "hello@nafeesaali.com",
+        "subject": "=TEST ONLY - Creative Auto follow-up - {{ $json.Car_Model }}",
+        "text": "=Preview only. Replace recipient and Google review link only after client approval.\\n\\nReview due: {{ $json.review_due }}\\n90-day reminder due: {{ $json.reminder_due }}",
+        "options": {}
+      },
+      "id": "72a2d996-4c56-4d23-93d2-fcdc40074174",
+      "name": "Send Review / Reminder Email - DISABLED",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        360,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "14462a75-bc93-40c5-9fe1-622af46125aa",
+              "name": "next_step",
+              "value": "After a real approved send only: update matching sheet row Review_Sent=Yes and Reminder_Date=+90 days; add Reminder_Sent column before live use.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6adce571-1a4d-4e9d-acac-74314c83a63a",
+      "name": "Update Review_Sent / Reminder_Sent - DISABLED",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        640,
+        0
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger (TEST)": {
+      "main": [
+        [
+          {
+            "node": "Read Bookings Sheet - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Bookings Sheet - DISABLED": {
+      "main": [
+        [
+          {
+            "node": "Eligible Review / Reminder?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Eligible Review / Reminder?": {
+      "main": [
+        [
+          {
+            "node": "Send Review / Reminder Email - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Review / Reminder Email - DISABLED": {
+      "main": [
+        [
+          {
+            "node": "Update Review_Sent / Reminder_Sent - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Dubai"
+  },
+  "staticData": null,
+  "pinData": {},
+  "active": false
+}

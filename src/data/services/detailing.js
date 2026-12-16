@@ -29,7 +29,7 @@ export const detailingServices = [
     brandsNote:
       "Soft Japanese and Italian paints correct differently to hard German clears, and matte finishes on Mercedes and Porsche require dedicated matte-safe products throughout.",
     priceFrom: 599,
-    labour: "Detailing labour from AED 450 depending on vehicle size and correction level",
+    labour: "Detailing labour from AED ___ depending on vehicle size and correction level",
     parts: "Products and protective coating included in the quoted package price",
     duration: "1 day for exterior · 2 days including interior",
   },
@@ -61,7 +61,7 @@ export const detailingServices = [
     brandsNote:
       "Tri-coat whites, pearl finishes and metallic flake on Mercedes, Porsche and Bentley demand exact formulation and layered application that a generic paint shop cannot reproduce.",
     priceFrom: 8500,
-    labour: "Full respray labour from AED 5,500 depending on vehicle size and panel count",
+    labour: "Full respray labour from AED ___ depending on vehicle size and panel count",
     parts: "Paint materials, primers and clearcoat included in the quoted respray price",
     duration: "7 to 14 working days",
   },
@@ -93,7 +93,7 @@ export const detailingServices = [
     brandsNote:
       "Custom finishes on high-value Ferrari, Lamborghini and McLaren vehicles require controlled environment spraying and thorough documentation for resale provenance.",
     priceFrom: 12000,
-    labour: "Custom paint labour from AED 8,000 depending on design complexity",
+    labour: "Custom paint labour from AED ___ depending on design complexity",
     parts: "Specialist paints, flakes and clearcoat systems included in the quoted price",
     duration: "2 to 4 weeks",
   },
@@ -157,7 +157,7 @@ export const detailingServices = [
     brandsNote:
       "Soft Italian and Japanese clearcoats require lighter pads and shorter cycles than hard German finishes — polishing identically across brands risks clearcoat damage.",
     priceFrom: 450,
-    labour: "Polishing labour from AED 350 depending on vehicle size and correction stage",
+    labour: "Polishing labour from AED ___ depending on vehicle size and correction stage",
     parts: "Compounds, pads and protection products included in the quoted price",
     duration: "1 day",
   },
@@ -189,7 +189,7 @@ export const detailingServices = [
     brandsNote:
       "Coating a matte-finish Mercedes, Porsche or BMW requires matte-specific coatings, and coated vehicles must never be polished conventionally afterwards — we document what was applied.",
     priceFrom: 1899,
-    labour: "Application labour from AED 1,200 including correction before coating",
+    labour: "Application labour from AED ___ including correction before coating",
     parts: "Ceramic coating materials and consumables included in the package price",
     duration: "2 to 3 working days",
   },
@@ -223,7 +223,7 @@ export const detailingServices = [
     brandsNote:
       "Mercedes SLK/SL, BMW Z4, Porsche Boxster and 911 cabriolet, and Bentley and Aston Martin soft tops each use unique hydraulic and latch systems requiring brand-specific parts and procedures.",
     priceFrom: 850,
-    labour: "Diagnostic from AED 450 · repair labour quoted after inspection",
+    labour: "Diagnostic from AED ___ · repair labour quoted after inspection",
     parts: "Hydraulic, motor and fabric components quoted by part number before approval",
     duration: "1 to 4 working days",
   },
@@ -287,7 +287,7 @@ export const detailingServices = [
     brandsNote:
       "Seats with side airbags and active bolsters — common on BMW M, Mercedes AMG and Porsche — require specific airbag-safe stitching that we build into every cover.",
     priceFrom: 1500,
-    labour: "Fitting labour from AED 400 depending on seat count and bolster complexity",
+    labour: "Fitting labour from AED ___ depending on seat count and bolster complexity",
     parts: "Materials priced by seat set according to chosen leather and Alcantara specification",
     duration: "2 to 5 working days",
   },
@@ -383,7 +383,7 @@ export const detailingServices = [
     brandsNote:
       "Diamond-cut and forged wheels on Porsche, Mercedes AMG and BMW M require specialised machining to preserve the cut face and forged structure.",
     priceFrom: 350,
-    labour: "Per-wheel labour from AED 300 depending on finish type",
+    labour: "Per-wheel labour from AED ___ depending on finish type",
     parts: "Coating and machining materials included in the per-wheel price",
     duration: "2 to 4 working days per set",
   },
@@ -417,7 +417,7 @@ export const detailingServices = [
     brandsNote:
       "BMW, Mercedes and Audi facelifts commonly require new lighting modules and control module coding — an incomplete conversion leaves warning lights and non-functioning features.",
     priceFrom: 3500,
-    labour: "Fitting labour from AED 2,000 depending on conversion scale",
+    labour: "Fitting labour from AED ___ depending on conversion scale",
     parts: "Kit components sourced and itemised against genuine or OEM part numbers",
     duration: "1 to 3 weeks",
   },
@@ -449,7 +449,7 @@ export const detailingServices = [
     brandsNote:
       "Full-body PPF on Porsche, Ferrari and McLaren requires careful panel removal and pattern adjustment, while matte-finish vehicles need matte-compatible film to preserve their appearance.",
     priceFrom: 4900,
-    labour: "Installation labour from AED 3,200 depending on coverage and vehicle size",
+    labour: "Installation labour from AED ___ depending on coverage and vehicle size",
     parts: "Film or wrap material priced per vehicle according to coverage selected",
     duration: "3 to 6 working days",
   },
@@ -483,7 +483,7 @@ export const detailingServices = [
     brandsNote:
       "Inspection focus varies by brand — air suspension and cooling on Land Rover and Porsche, mechatronic and timing health on German petrol units, hybrid battery condition on Lexus and Toyota.",
     priceFrom: 499,
-    labour: "Inspection from AED 499 for a complete 150-point report",
+    labour: "Inspection from AED ___ for a complete 150-point report",
     parts: "No parts required — this is an independent diagnostic service",
     duration: "2 to 3 hours",
   },

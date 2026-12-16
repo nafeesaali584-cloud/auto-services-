@@ -383,7 +383,7 @@ export default function BookingFunnel({ defaultService = "", defaultBrand = "", 
                 <p className="mt-2">SERVICE · {form.service || "—"}</p>
                 <p className="mt-2">PREFERRED · {form.date || "—"} · {form.slot}</p>
                 <p className="mt-2">LOGISTICS · {form.mode === "pickup" ? "Free pickup & delivery upon approved estimate" : "Workshop drop-off"}</p>
-                <p className="mt-2">OFFER · {form.applyOffer ? "20% Off Labour + Free Pick-up" : "Standard booking"}</p>
+                <p className="mt-2">OFFER · {form.applyOffer ? "Preview offer - terms to be confirmed" : "None"}</p>
               </div>
             </>
           ) : null}

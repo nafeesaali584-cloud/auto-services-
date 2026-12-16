@@ -1,8 +1,10 @@
 export const PRICE_BADGE_TEXT = "Starting from AED ___";
 export const PRICE_SUBTEXT = "Final quote confirmed after free inspection";
-export const OFFER_LABEL = "Apply 20% Off Labour + Free Pick-up";
+export const OFFER_LABEL = "Apply Preview Offer (Terms to be confirmed)";
 export const OFFER_BANNER_TEXT =
-  "Workshop Offer: 20% Off Labour + Free Pick-up | Free Inspection with Every Repair";
+  "Preview Offer: 20% Off Labour + Free Pick-up | Free Inspection (Terms to be confirmed)";
+export const PREVIEW_OFFER_VALUE = "Preview offer - terms to be confirmed";
+export const PREVIEW_EXTRA_SERVICES = ["Free Inspection", "Other"];
 export const WORKSHOP_HOURS_NOTE =
   "Workshop Hours: Mon–Sat, 8 AM–6 PM. After-hours & Sunday bookings are captured with full details and confirmed first thing next morning.";
 
@@ -64,6 +66,8 @@ export function getCoreServiceBySlug(slug) {
 export function normalizeCoreServiceLabel(value) {
   if (!value) return "";
   const lower = String(value).trim().toLowerCase();
+  const extra = PREVIEW_EXTRA_SERVICES.find((label) => label.toLowerCase() === lower);
+  if (extra) return extra;
   const match = CORE_SERVICES.find(
     (item) =>
       item.slug === lower ||

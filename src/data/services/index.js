@@ -143,7 +143,7 @@ export const homeTabs = [
       "Itemised estimate issued on WhatsApp before any parts are ordered",
     ],
     turnaround: "Same day to 1 working day",
-    price: "From AED 349",
+    price: "From AED ___",
   },
   {
     label: "Scanning & Diagnostics",
@@ -157,7 +157,7 @@ export const homeTabs = [
       "Plain-language explanation with a priced repair plan",
     ],
     turnaround: "2 to 4 hours",
-    price: "From AED 350",
+    price: "From AED ___",
   },
   {
     label: "Transmission Repair",
@@ -171,7 +171,7 @@ export const homeTabs = [
       "Mechatronic, solenoid and valve body electrical testing",
     ],
     turnaround: "Diagnosis 1 day · repair 2–7 days",
-    price: "From AED 750",
+    price: "From AED ___",
   },
   {
     label: "AC Services",
@@ -185,7 +185,7 @@ export const homeTabs = [
       "Correct refrigerant weight recharge with performance verification",
     ],
     turnaround: "Diagnosis same day · repair 1–2 days",
-    price: "From AED 299",
+    price: "From AED ___",
   },
   {
     label: "Engine Repair",
@@ -199,7 +199,7 @@ export const homeTabs = [
       "Oil leak tracing with UV dye and full underbody inspection",
     ],
     turnaround: "Diagnosis 1 day · repair 2–6 days",
-    price: "From AED 850",
+    price: "From AED ___",
   },
   {
     label: "Premium Oil Services",
@@ -213,7 +213,7 @@ export const homeTabs = [
       "Electronic service indicator reset after a verified level check",
     ],
     turnaround: "60 to 90 minutes",
-    price: "From AED 299",
+    price: "From AED ___",
   },
   {
     label: "Pre-Purchase Inspection",
@@ -227,7 +227,7 @@ export const homeTabs = [
       "Road test assessing transmission, brakes, AC and steering behaviour",
     ],
     turnaround: "2 to 3 hours",
-    price: "From AED 499",
+    price: "From AED ___",
   },
   {
     label: "Brakes",
@@ -241,7 +241,7 @@ export const homeTabs = [
       "Bedding-in procedure completed and documented for performance compounds",
     ],
     turnaround: "Same day",
-    price: "From AED 299",
+    price: "From AED ___",
   },
   {
     label: "Suspension",
@@ -255,7 +255,7 @@ export const homeTabs = [
       "Four-wheel alignment reading before and after the repair",
     ],
     turnaround: "1 to 3 working days",
-    price: "From AED 850",
+    price: "From AED ___",
   },
   {
     label: "Battery",
@@ -269,7 +269,7 @@ export const homeTabs = [
       "Battery registration or coding to the vehicle energy management system",
     ],
     turnaround: "45 to 90 minutes",
-    price: "From AED 650",
+    price: "From AED ___",
   },
   {
     label: "Body Work",
@@ -283,7 +283,7 @@ export const homeTabs = [
       "Panel gap verification before colour-matched booth refinishing",
     ],
     turnaround: "2 to 6 working days",
-    price: "From AED 600",
+    price: "From AED ___",
   },
   {
     label: "Paint",
@@ -297,7 +297,7 @@ export const homeTabs = [
       "Film thickness measurement recorded after curing and polishing",
     ],
     turnaround: "2 to 5 working days",
-    price: "From AED 700",
+    price: "From AED ___",
   },
   {
     label: "Ceramic Coating",
@@ -311,7 +311,7 @@ export const homeTabs = [
       "Coating applied, cured and documented with a warranty record",
     ],
     turnaround: "2 to 3 working days",
-    price: "From AED 1,899",
+    price: "From AED ___",
   },
   {
     label: "Upholstery & Specialist",
@@ -325,6 +325,6 @@ export const homeTabs = [
       "Cutting, stitching and refitment with final conditioning",
     ],
     turnaround: "3 to 10 working days",
-    price: "From AED 1,200",
+    price: "From AED ___",
   },
 ];

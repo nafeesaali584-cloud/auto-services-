@@ -14,8 +14,8 @@ export default function ExclusiveOffers() {
   const crumb = [{ label: "Home", to: "/" }, { label: "Exclusive Offers" }];
 
   usePageMeta(
-    "Exclusive Offers Dubai | 20% Off Labour & Free Pickup · Creative Auto Services",
-    "Current offers at Creative Auto Services (Al Quoz, Dubai) — 20% off labour, free pick-up and delivery, free inspection with every repair, and complimentary vehicle sanitising."
+    "Exclusive Offers Preview | Creative Auto Services Dubai",
+    "Preview of complimentary workshop services at Creative Auto Services (Al Quoz, Dubai) — terms and final offers to be confirmed."
   );
 
   return (
@@ -24,9 +24,9 @@ export default function ExclusiveOffers() {
 
       <PageHero
         crumb={crumb}
-        eyebrow="Complimentary Services & Current Offers"
-        title="The things we include as standard — and the ones we add around them."
-        sub="Free inspection with every repair, 20% off labour + free pick-up on workshop bookings, complimentary sanitising with every service, and free breakdown recovery. These are not seasonal gimmicks; they are how we work."
+        eyebrow="Preview Offers & Complimentary Services"
+        title="The things we include as standard — final offer terms to be confirmed."
+        sub="Preview concept showcase: free inspection, pickup & delivery on approved estimates, and complimentary sanitising. All promotional terms and discounts shown in this preview are pending workshop confirmation."
         image={img.ac}
         imageAlt="Complimentary air conditioning performance check at Creative Auto Services Dubai"
         primaryCta={{ to: "/appointment", label: "Claim free inspection" }}

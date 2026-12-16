@@ -1,0 +1,300 @@
+{
+  "name": "Creative Auto - Dummy Website Booking Preview (TEST - INACTIVE)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Creative Auto dummy preview\nINACTIVE TEST package. Sheet, email and WhatsApp nodes are DISABLED.\nReplace placeholders locally. Never put API keys/secrets in website JavaScript or chat.\nTest recipient = Mint's own number only. Never test to Nirmani/client.",
+        "height": 220,
+        "width": 520
+      },
+      "id": "087a3e2d-2e78-46c4-8058-d883da242a1d",
+      "name": "README - TEST ONLY - DO NOT ACTIVATE",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creative-auto-booking-preview-8f4a2d91",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "9b42a06e-3c42-4854-b62f-1579bc238e2b",
+      "name": "Booking Webhook (TEST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body ?? $json;\nconst clean = v => String(v ?? '').trim().slice(0,300);\nconst booking = {\n  booking_id: clean(b.booking_id) || `preview-${Date.now()}`,\n  garage_name: 'Creative Auto Services',\n  customer_name: clean(b.customer_name),\n  car_model: clean(b.car_model),\n  service: clean(b.service),\n  preferred_date: clean(b.preferred_date),\n  time_slot: clean(b.time_slot),\n  offer: clean(b.offer),\n  source: clean(b.source) || 'Preview Test',\n  customer_email: clean(b.customer_email),\n  customer_phone: clean(b.customer_phone),\n  status: 'New'\n};\nconst valid = Boolean(booking.car_model && booking.service && booking.preferred_date && booking.time_slot && !b.website_url);\nreturn [{json:{...booking,valid,received_at:new Date().toISOString()}}];"
+      },
+      "id": "b97c8b00-9ea2-414b-98ab-d22b5cf8cafb",
+      "name": "Normalize + Validate Booking",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -180,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "bc64d7d1-933d-4dfb-b91b-7cdd616541c8",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ace04831-87fd-4292-938b-030991132dfc",
+      "name": "Valid Booking?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        60,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1u9Q3SDzYPtEM16V_a9zXxZ87IYOf5rwy-_fw2YrnUes",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Bookings",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $json.received_at }}",
+            "Garage_Name": "={{ $json.garage_name }}",
+            "Car_Model": "={{ $json.car_model }}",
+            "Service": "={{ $json.service }}",
+            "Preferred_Date": "={{ $json.preferred_date }}",
+            "Time_Slot": "={{ $json.time_slot }}",
+            "Offer": "={{ $json.offer }}",
+            "Source": "={{ $json.source }}",
+            "Status": "={{ $json.status }}",
+            "Alert_Email": "hello@nafeesaali.com",
+            "Customer_Email": "={{ $json.customer_email }}",
+            "Review_Sent": "",
+            "Reminder_Date": ""
+          },
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "valueInputMode": "RAW"
+        }
+      },
+      "id": "1aebb3c2-a129-4120-a6b2-4c93716450f5",
+      "name": "Save Booking to Sheet - DISABLED",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        320,
+        -120
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "fromEmail": "hello@nafeesaali.com",
+        "toEmail": "hello@nafeesaali.com",
+        "subject": "=New Booking - Creative Auto Services - {{ $json.car_model }} - {{ $json.service }}",
+        "text": "=New preview booking\\n\\nCar: {{ $json.car_model }}\\nService: {{ $json.service }}\\nDate/time: {{ $json.preferred_date }} {{ $json.time_slot }}\\nOffer: {{ $json.offer }}\\nSource: {{ $json.source }}\\nBooking ID: {{ $json.booking_id }}",
+        "options": {}
+      },
+      "id": "319cc6df-1687-4a37-8483-be83f2e6e165",
+      "name": "Send Instant Email Alert - DISABLED",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        580,
+        -120
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "066b5da9-d012-4446-aefa-f34c77a0bc4b",
+              "name": "whatsapp_preview_note",
+              "value": "DISABLED placeholder. Base preview uses customer-tapped wa.me to Mint's own number. Automatic background alert needs official Meta WhatsApp API setup later; do not add client number for testing.",
+              "type": "string"
+            },
+            {
+              "id": "b23e5489-aea4-438e-9871-c602a8692cc4",
+              "name": "test_recipient_whatsapp",
+              "value": "REPLACE_WITH_MINT_OWN_NUMBER_ONLY",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "24dd4fb9-51fe-4641-9bc7-13f90fd3bed9",
+      "name": "WhatsApp Manager Alert Placeholder - DISABLED",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        580,
+        80
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ok:true,booking_id:$json.booking_id}) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "65b96609-b71b-46a1-a0c6-48b5e89ba3cb",
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ok:false,error:'Missing booking details'}) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "decc69c8-0b2b-4283-ab14-4fa56bbdb118",
+      "name": "Reject Invalid Booking",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Booking Webhook (TEST)": {
+      "main": [
+        [
+          {
+            "node": "Normalize + Validate Booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize + Validate Booking": {
+      "main": [
+        [
+          {
+            "node": "Valid Booking?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Booking?": {
+      "main": [
+        [
+          {
+            "node": "Save Booking to Sheet - DISABLED",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "WhatsApp Manager Alert Placeholder - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Invalid Booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Booking to Sheet - DISABLED": {
+      "main": [
+        [
+          {
+            "node": "Send Instant Email Alert - DISABLED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Instant Email Alert - DISABLED": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Manager Alert Placeholder - DISABLED": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Dubai",
+    "saveExecutionProgress": true
+  },
+  "staticData": null,
+  "pinData": {},
+  "active": false
+}

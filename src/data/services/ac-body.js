@@ -29,7 +29,7 @@ export const acBodyServices = [
     brandsNote:
       "German marques use variable-displacement compressors with control valves, Japanese platforms often run simpler fixed units, and American trucks use large-capacity rear systems — each is charged with the correct refrigerant type and weight for its system.",
     priceFrom: 299,
-    labour: "Diagnostic from AED 250 including temperature and pressure testing",
+    labour: "Diagnostic from AED ___ including temperature and pressure testing",
     parts: "Refrigerant charged per gram at manufacturer specification; compressors quoted by part number",
     duration: "Diagnosis same day · condenser or evaporator repair 1 to 2 days",
   },
@@ -61,7 +61,7 @@ export const acBodyServices = [
     brandsNote:
       "Evaporator leaks on German platforms usually require dash disassembly, while American and Japanese vehicles often allow access through the engine bay — repair approach and cost are confirmed before work begins.",
     priceFrom: 349,
-    labour: "Leak test from AED 350 with refrigerant recovery included",
+    labour: "Leak test from AED ___ with refrigerant recovery included",
     parts: "Replacement components quoted only after the leak point is identified",
     duration: "2 to 3 hours for testing",
   },
@@ -93,7 +93,7 @@ export const acBodyServices = [
     brandsNote:
       "Porsche and Mercedes climate systems use multi-zone valve blocks, while American trucks and Japanese SUVs commonly run simpler cable or vacuum systems — diagnosis and repair path are matched to the system fitted.",
     priceFrom: 299,
-    labour: "Inspection from AED 250 including pressure testing",
+    labour: "Inspection from AED ___ including pressure testing",
     parts: "Matrix, valve or actuator pricing confirmed after diagnosis",
     duration: "2 hours",
   },
@@ -157,7 +157,7 @@ export const acBodyServices = [
     brandsNote:
       "Variable-displacement compressors on German platforms frequently need only a control valve, while American and Japanese fixed compressors usually require replacement — we confirm the cheaper correct repair first.",
     priceFrom: 1450,
-    labour: "Labour from AED 650 including system flush and recharge",
+    labour: "Labour from AED ___ including system flush and recharge",
     parts: "Compressor, dryer and refrigerant itemised by part number before approval",
     duration: "1 to 2 working days",
   },
@@ -192,7 +192,7 @@ export const acBodyServices = [
     brandsNote:
       "BMW, Mercedes, Audi and Porsche require battery registration through their energy management systems; Lexus, Toyota and American platforms generally accept a straight swap, but all benefit from a charging system verification.",
     priceFrom: 650,
-    labour: "Labour from AED 120 including coding and registration where applicable",
+    labour: "Labour from AED ___ including coding and registration where applicable",
     parts: "Battery priced by specification — AGM and EFB types cost more than standard lead-acid",
     duration: "45 to 90 minutes",
   },
@@ -224,7 +224,7 @@ export const acBodyServices = [
     brandsNote:
       "Stop-start equipped German vehicles demand AGM batteries with high charge acceptance, and testing results must be read against that specification rather than a generic baseline.",
     priceFrom: 150,
-    labour: "Testing labour from AED 120 with printed report",
+    labour: "Testing labour from AED ___ with printed report",
     parts: "No parts included — replacement quoted only if test results require it",
     duration: "30 to 45 minutes",
   },
@@ -256,7 +256,7 @@ export const acBodyServices = [
     brandsNote:
       "Modern German and British platforms carry multiple body earth points and battery management sensors — cleaning alone is not enough where the sensor or strap itself has degraded.",
     priceFrom: 180,
-    labour: "Testing and cleaning labour from AED 150",
+    labour: "Testing and cleaning labour from AED ___",
     parts: "Replacement cables, straps and terminals quoted if measurements require them",
     duration: "45 to 60 minutes",
   },
@@ -452,7 +452,7 @@ export const acBodyServices = [
     brandsNote:
       "Adaptive and matrix LED systems on Audi, BMW, Mercedes and Porsche require brand-specific calibration equipment and cannot simply be swapped without coding.",
     priceFrom: 550,
-    labour: "Labour from AED 250 including coding where required",
+    labour: "Labour from AED ___ including coding where required",
     parts: "Lamp units priced by part number — LED and matrix units cost significantly more than halogen",
     duration: "Same day to 1 working day",
   },
@@ -552,7 +552,7 @@ export const acBodyServices = [
     brandsNote:
       "Large-diameter low-profile wheels on Porsche, Ferrari and BMW need precise balancing that accounts for tyre uniformity, and centre-lock wheels require specific tooling and torque.",
     priceFrom: 120,
-    labour: "Balancing labour from AED 100 for four wheels",
+    labour: "Balancing labour from AED ___ for four wheels",
     parts: "Weights and valve stems included; tyre or rim replacement quoted separately",
     duration: "45 minutes",
   },
@@ -584,7 +584,7 @@ export const acBodyServices = [
     brandsNote:
       "Vehicles with adaptive suspension, lane-keeping and rear-steer systems — common across Porsche, Mercedes, BMW and Land Rover — require sensor recalibration after alignment to keep assistance systems accurate.",
     priceFrom: 250,
-    labour: "Alignment labour from AED 250 including report",
+    labour: "Alignment labour from AED ___ including report",
     parts: "No parts included; tyres and suspension components quoted separately",
     duration: "60 to 90 minutes",
   },
@@ -616,7 +616,7 @@ export const acBodyServices = [
     brandsNote:
       "Adaptive and air suspension equipped vehicles — many Porsche, Mercedes and BMW models — require electronic module handling or cancellation kits, which we fit correctly rather than leaving warning lights on.",
     priceFrom: 2200,
-    labour: "Installation labour from AED 1,200 including geometry setup",
+    labour: "Installation labour from AED ___ including geometry setup",
     parts: "Hardware package priced per kit — quality components cost more but last in UAE conditions",
     duration: "1 to 2 working days",
   },

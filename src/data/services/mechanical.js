@@ -29,7 +29,7 @@ export const mechanicalServices = [
     brandsNote:
       "German platforms (Mercedes-Benz, BMW, Audi, Porsche) require CBS/iDrive service resets and specific long-life oil specifications, while American and Japanese vehicles run shorter conventional intervals — we hold the correct approvals, viscosities and reset tools for each.",
     priceFrom: 349,
-    labour: "Labour from AED 180 depending on engine configuration",
+    labour: "Labour from AED ___ depending on engine configuration",
     parts: "Genuine or OEM-equivalent oil and filters quoted transparently before ordering",
     duration: "Same day — typically 3 to 5 hours",
   },
@@ -61,7 +61,7 @@ export const mechanicalServices = [
     brandsNote:
       "Major service scope differs sharply across marques: Porsche and BMW require specific long-life fluids and differential checks, while Jeep, Dodge and Ford trucks need transfer-case and heavy-duty cooling attention.",
     priceFrom: 549,
-    labour: "Labour from AED 250 — major service depends on cylinder count and access",
+    labour: "Labour from AED ___ — major service depends on cylinder count and access",
     parts: "Filter and fluid kit priced per model before approval",
     duration: "Minor service same day · Major service 1 working day",
   },
@@ -93,7 +93,7 @@ export const mechanicalServices = [
     brandsNote:
       "We hold interval data for German, British, Italian, American and Japanese marques — including the shorter UAE-recommended intervals Audi, Mercedes and Land Rover require in hot climates.",
     priceFrom: 899,
-    labour: "Labour from AED 450 including all interval checks",
+    labour: "Labour from AED ___ including all interval checks",
     parts: "Interval parts kit quoted line by line with OEM part numbers",
     duration: "1 working day",
   },
@@ -125,7 +125,7 @@ export const mechanicalServices = [
     brandsNote:
       "Mercedes-Benz and BMW 100k services typically include transmission fluid service that many UAE garages skip entirely; Land Rover and Porsche require specific coolant and differential attention at this mileage.",
     priceFrom: 1450,
-    labour: "Labour from AED 750 — timing and transmission work quoted separately once inspected",
+    labour: "Labour from AED ___ — timing and transmission work quoted separately once inspected",
     parts: "Milestone parts kit quoted against OEM part numbers on your estimate",
     duration: "1 to 2 working days",
   },
@@ -157,7 +157,7 @@ export const mechanicalServices = [
     brandsNote:
       "High-performance brakes on Porsche, Ferrari and McLaren use specific pad compounds and require bedding-in procedures; AC systems on German marques need manufacturer-specific refrigerant charges measured by weight, not guessed.",
     priceFrom: 299,
-    labour: "Inspection labour from AED 150 credited against any repair approved",
+    labour: "Inspection labour from AED ___ credited against any repair approved",
     parts: "Pad, disc and refrigerant pricing confirmed before any replacement",
     duration: "2 to 3 hours",
   },
@@ -192,7 +192,7 @@ export const mechanicalServices = [
     brandsNote:
       "ZF 8HP units in BMW, Audi and Jaguar behave differently to Mercedes 7G/9G-Tronic, Dodge RAM automatics and CVTs in Japanese platforms — adaptation resets, fluid specifications and fill procedures are brand-specific and we follow them exactly.",
     priceFrom: 750,
-    labour: "Diagnostic from AED 750 · repair and rebuild labour quoted on findings",
+    labour: "Diagnostic from AED ___ · repair and rebuild labour quoted on findings",
     parts: "Clutch packs, solenoids, mechatronic units and converters quoted by part number",
     duration: "Diagnostics 1 day · repair 2–4 days · rebuild 4–7 days",
   },
@@ -224,7 +224,7 @@ export const mechanicalServices = [
     brandsNote:
       "DSG and DCT repairs on Audi, Volkswagen and Porsche require clutch adaptation and mechatronic calibration, while American automatics and Japanese CVTs follow different pressure and relearn procedures.",
     priceFrom: 1850,
-    labour: "Labour from AED 900 depending on whether the unit requires removal",
+    labour: "Labour from AED ___ depending on whether the unit requires removal",
     parts: "Solenoid, sensor and valve body pricing confirmed on your itemised estimate",
     duration: "2 to 4 working days",
   },
@@ -256,7 +256,7 @@ export const mechanicalServices = [
     brandsNote:
       "We rebuild ZF, Mercedes 7G/9G-Tronic, Aisin, GM and Dodge units in-house. Rebuild kits and upgrade components are selected per platform to address that family's known Dubai heat failure mode.",
     priceFrom: 6500,
-    labour: "Rebuild labour from AED 3,200 — final scope confirmed after strip-down",
+    labour: "Rebuild labour from AED ___ — final scope confirmed after strip-down",
     parts: "Rebuild kit, converter and solenoids itemised before approval",
     duration: "4 to 7 working days",
   },
@@ -288,7 +288,7 @@ export const mechanicalServices = [
     brandsNote:
       "Replacement availability and coding procedures differ between ZF-based German platforms, GM and Dodge automatics, Land Rover units and Japanese CVTs — we confirm the correct unit and coding path before ordering.",
     priceFrom: 9500,
-    labour: "Labour from AED 2,400 including coding and relearn",
+    labour: "Labour from AED ___ including coding and relearn",
     parts: "Replacement unit price confirmed in writing before order",
     duration: "3 to 6 working days depending on unit availability",
   },
@@ -320,7 +320,7 @@ export const mechanicalServices = [
     brandsNote:
       "ZF 8HP, Mercedes 9G-Tronic, DSG and CVT platforms all use different fluids and fill procedures that cannot be interchanged. Using the wrong fluid is the most common cause of gearbox failure after a service elsewhere.",
     priceFrom: 950,
-    labour: "Labour from AED 400 depending on pan and filter access",
+    labour: "Labour from AED ___ depending on pan and filter access",
     parts: "Genuine fluid and filter priced per litre after fluid specification confirmation",
     duration: "3 to 4 hours",
   },
@@ -354,7 +354,7 @@ export const mechanicalServices = [
     brandsNote:
       "BMW N-series and Mercedes M-series engines have specific timing, breather and injector-seal failure patterns; American V8s and HEMI units need different cooling and lubrication attention; Porsche and Ferrari flat-six and V8 units follow their own torque and thermal procedures.",
     priceFrom: 850,
-    labour: "Diagnostic from AED 750 · repair labour quoted per scope on findings",
+    labour: "Diagnostic from AED ___ · repair labour quoted per scope on findings",
     parts: "Gaskets, seals and components quoted with OEM part numbers",
     duration: "Diagnosis 1 day · repair 2 to 6 working days",
   },
@@ -386,7 +386,7 @@ export const mechanicalServices = [
     brandsNote:
       "Rebuilds range from classic Mercedes and BMW straight-six units to American V8s, Land Rover V8s and Porsche flat-six engines — each with its own machining limits, fastener torque values and running-in requirements.",
     priceFrom: 12500,
-    labour: "Rebuild labour from AED 6,500 — final scope set by the strip-down report",
+    labour: "Rebuild labour from AED ___ — final scope set by the strip-down report",
     parts: "Machining, pistons, rings, gaskets and timing kit itemised before approval",
     duration: "2 to 3 weeks",
   },
@@ -418,7 +418,7 @@ export const mechanicalServices = [
     brandsNote:
       "BMW and Mini timing chain rattle, Mercedes hydraulic lifter tick, Porsche IMS and cam noise, and American V8 exhaust-manifold tick are all distinct faults with known, documented repair paths.",
     priceFrom: 690,
-    labour: "Diagnostic from AED 550 including pressure and timing checks",
+    labour: "Diagnostic from AED ___ including pressure and timing checks",
     parts: "Components quoted once the source is confirmed, never before",
     duration: "Diagnosis same day · repair 1 to 3 working days",
   },
@@ -450,7 +450,7 @@ export const mechanicalServices = [
     brandsNote:
       "Turbocharged German platforms respond well to stage-one mapping, while naturally aspirated Ferrari, Lamborghini and Porsche engines gain most from intake, exhaust and calibration refinement rather than boost increases.",
     priceFrom: 1850,
-    labour: "Calibration labour from AED 1,200 including data logging sessions",
+    labour: "Calibration labour from AED ___ including data logging sessions",
     parts: "Hardware upgrades such as intakes or intercoolers quoted separately",
     duration: "1 working day including validation drive",
   },
@@ -485,7 +485,7 @@ export const mechanicalServices = [
     brandsNote:
       "Approvals are not interchangeable: Mercedes MB 229.5, BMW LL-01/LL-04, VW 504.00/507.00, Porsche A40 and Ferrari-specific formulations all apply to different engines, and we stock each correctly.",
     priceFrom: 299,
-    labour: "Labour from AED 120 depending on underbody access",
+    labour: "Labour from AED ___ depending on underbody access",
     parts: "Oil and filter priced per litre against the approval your engine requires",
     duration: "60 to 90 minutes",
   },
@@ -549,7 +549,7 @@ export const mechanicalServices = [
     brandsNote:
       "Cartridge-style filters on BMW and Mercedes, canister filters on Japanese platforms and remote-mounted filters on American vehicles all use different torque and priming procedures we follow exactly.",
     priceFrom: 180,
-    labour: "Labour from AED 90 when fitted as a standalone service",
+    labour: "Labour from AED ___ when fitted as a standalone service",
     parts: "Genuine filter plus correct-specification top-up oil priced together",
     duration: "45 minutes",
   },
@@ -581,7 +581,7 @@ export const mechanicalServices = [
     brandsNote:
       "Flushing must be handled differently on high-mileage V8s, turbocharged German engines and VVT-equipped Japanese platforms — we adjust the treatment and interval per engine family.",
     priceFrom: 420,
-    labour: "Labour from AED 220 including the correct circulation period",
+    labour: "Labour from AED ___ including the correct circulation period",
     parts: "Flush treatment plus oil and filter included in the quoted price",
     duration: "90 minutes",
   },
@@ -613,7 +613,7 @@ export const mechanicalServices = [
     brandsNote:
       "Inspection emphasis shifts by marque — air suspension and cooling on Land Rover and Porsche, mechatronic health on German automatics, transfer cases on American trucks, hybrid battery health on Lexus and Toyota.",
     priceFrom: 499,
-    labour: "Inspection labour from AED 350 for a full 150-point report",
+    labour: "Inspection labour from AED ___ for a full 150-point report",
     parts: "No parts required — this is a diagnostic service only",
     duration: "2 to 3 hours",
   },

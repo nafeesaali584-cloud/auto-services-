@@ -1,7 +1,7 @@
 // DEMO CONFIGURATION
-export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "971567100198";
+export const DEMO_WA_NUMBER = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_WA_NUMBER) || "923184274017";
 export const DEMO_PHONE = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_DEMO_PHONE) || "+971 4 324 5000";
-export const STUDIO_WA_LINK = "https://wa.me/971567100198?text=Hi%20Creative%20Auto%20Services%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.";
+export const STUDIO_WA_LINK = `https://wa.me/${DEMO_WA_NUMBER}?text=Hi%20Creative%20Auto%20Services%2C%20I%20would%20like%20to%20inquire%20about%20a%20service.`;
 
 export const site = {
   name: "Creative Auto Services",
@@ -77,25 +77,25 @@ export const waBookingUrl = (message) =>
   `https://wa.me/${site.waNumber}?text=${encodeURIComponent(message || "")}`;
 
 export const formatBookingWhatsAppMessage = ({
+  customerName = "",
   carModel = "",
   service = "",
   date = "",
   timeSlot = "",
   applyOffer = true,
-  source = "Website Booking Form",
+  customerPhone = "",
+  source = "Preview Test",
 }) => {
+  const offerText = applyOffer ? "Preview offer - terms to be confirmed" : "None";
   const lines = [
-    "Hello Creative Auto Services (Al Quoz, Dubai),",
-    `I'd like to book a workshop appointment (${source}):`,
-    `- Car Make & Model: ${carModel.trim() || "[Enter Car Make & Model]"}`,
-    `- Service Needed: ${service || "[Select Service]"}`,
-    `- Preferred Date: ${date || "[Select Date]"}`,
-    `- Preferred Time Slot: ${timeSlot || "[Select Time Slot]"}`,
-    `- Offer: ${
-      applyOffer
-        ? "20% Off Labour + Free Pick-up + Free Inspection with Every Repair"
-        : "Standard Booking (Free Inspection with Every Repair)"
-    }`,
+    "Hello Creative Auto Services, I would like to book:",
+    ...(customerName.trim() ? [`Name: ${customerName.trim()}`] : []),
+    `Car: ${carModel.trim() || "[Enter Car Make & Model]"}`,
+    `Service: ${service || "[Select Service]"}`,
+    `Preferred date & time: ${date || "[Select Date]"} ${timeSlot || "[Select Time Slot]"}`,
+    `Offer: ${offerText}`,
+    ...(customerPhone.trim() ? [`Phone: ${customerPhone.trim()}`] : []),
+    `- Sent from your website (${source})`,
   ];
   return lines.join("\n");
 };
